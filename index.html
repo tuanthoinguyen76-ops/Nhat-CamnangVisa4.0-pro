@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Tứ Nhật - Visa · Cẩm nang hồ sơ Visa quốc tế V2.3</title>
+  <title>Tứ Nhật - Visa · Cẩm nang hồ sơ Visa quốc tế V2.4</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <meta name="theme-color" content="#4f46e5">
@@ -393,6 +393,7 @@
 
 </head>
 <body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
   
   <button class="menu-toggle" id="menuToggle">
     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -402,7 +403,7 @@
     </svg>
   </button>
 
-  <div class="overlay" id="overlay"></div>
+  <div class="overlay" id="overlay"></div>style="display: none;"
 <aside class="sidebar" id="sidebar">
   <div class="flex items-center gap-3 mb-6">
     <div class="w-10 h-10 bg-indigo-600 rounded-md flex items-center justify-center text-white font-bold">NV</div>
@@ -414,8 +415,69 @@
   <nav class="space-y-1 text-sm">
     <a href="#home" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="closeMenu()">🏠 Trang chủ</a>
     
+<!-- CHÂU Á -->
+<div class="mt-2">
+  <button onclick="toggleSection('asia')" class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-indigo-50 transition-colors text-xs font-semibold text-gray-700">
+    <span>CHÂU Á</span>
+    <svg id="asia-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+    </svg>
+  </button>
+  <div id="asia-list" class="ml-2 space-y-1 mt-1">
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('afghanistan'); closeMenu();">🇦🇫 Afghanistan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('armenia'); closeMenu();">🇦🇲 Armenia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('azerbaijan'); closeMenu();">🇦🇿 Azerbaijan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('bahrain'); closeMenu();">🇧🇭 Bahrain</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('bangladesh'); closeMenu();">🇧🇩 Bangladesh</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('bhutan'); closeMenu();">🇧🇹 Bhutan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('brunei'); closeMenu();">🇧🇳 Brunei</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('cambodia'); closeMenu();">🇰🇭 Campuchia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('china'); closeMenu();">🇨🇳 Trung Quốc</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('cyprus'); closeMenu();">🇨🇾 Cộng hòa Síp</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('georgia'); closeMenu();">🇬🇪 Gruzia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('india'); closeMenu();">🇮🇳 Ấn Độ</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('indonesia'); closeMenu();">🇮🇩 Indonesia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('iran'); closeMenu();">🇮🇷 Iran</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('iraq'); closeMenu();">🇮🇶 Iraq</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('israel'); closeMenu();">🇮🇱 Israel</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('japan'); closeMenu();">🇯🇵 Nhật Bản</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('jordan'); closeMenu();">🇯🇴 Jordan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('kazakhstan'); closeMenu();">🇰🇿 Kazakhstan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('northkorea'); closeMenu();">🇰🇵 CHDCND Triều Tiên</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('southkorea'); closeMenu();">🇰🇷 Hàn Quốc</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('kuwait'); closeMenu();">🇰🇼 Kuwait</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('kyrgyzstan'); closeMenu();">🇰🇬 Kyrgyzstan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('laos'); closeMenu();">🇱🇦 Lào</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('lebanon'); closeMenu();">🇱🇧 Liban</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('malaysia'); closeMenu();">🇲🇾 Malaysia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('maldives'); closeMenu();">🇲🇻 Maldives</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('mongolia'); closeMenu();">🇲🇳 Mông Cổ</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('myanmar'); closeMenu();">🇲🇲 Myanmar</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('nepal'); closeMenu();">🇳🇵 Nepal</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('oman'); closeMenu();">🇴🇲 Oman</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('pakistan'); closeMenu();">🇵🇰 Pakistan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('palestine'); closeMenu();">🇵🇸 Palestine</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('philippines'); closeMenu();">🇵🇭 Philippines</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('qatar'); closeMenu();">🇶🇦 Qatar</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('russia'); closeMenu();">🇷🇺 Nga</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('saudiarabia'); closeMenu();">🇸🇦 Saudi Arabia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('singapore'); closeMenu();">🇸🇬 Singapore</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('srilanka'); closeMenu();">🇱🇰 Sri Lanka</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('syria'); closeMenu();">🇸🇾 Syria</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('tajikistan'); closeMenu();">🇹🇯 Tajikistan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('thailand'); closeMenu();">🇹🇭 Thái Lan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('timorleste'); closeMenu();">🇹🇱 Timor-Leste</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('turkey'); closeMenu();">🇹🇷 Thổ Nhĩ Kỳ</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('turkmenistan'); closeMenu();">🇹🇲 Turkmenistan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('uae'); closeMenu();">🇦🇪 Các Tiểu vương quốc Ả Rập Thống nhất</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('uzbekistan'); closeMenu();">🇺🇿 Uzbekistan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('yemen'); closeMenu();">🇾🇪 Yemen</a>
+  </div>
+</div>
+
     <!-- CHÂU ÂU - SCHENGEN -->
-    <div class="mt-4">
+
+    <div class="mt-2">
       <button onclick="toggleSection('schengen')" class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-indigo-50 transition-colors text-xs font-semibold text-gray-700">
         <span>CHÂU ÂU - SCHENGEN</span>
         <svg id="schengen-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -423,18 +485,51 @@
         </svg>
       </button>
       <div id="schengen-list" class="ml-2 space-y-1 mt-1">
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('france'); closeMenu();">🇫🇷 Pháp</a>
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('italy'); closeMenu();">🇮🇹 Ý</a>
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('germany'); closeMenu();">🇩🇪 Đức</a>
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('spain'); closeMenu();">🇪🇸 Tây Ban Nha</a>
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('netherlands'); closeMenu();">🇳🇱 Hà Lan</a>
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('norway'); closeMenu();">🇳🇴 Na Uy</a>
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('sweden'); closeMenu();">🇸🇪 Thụy Điển</a>
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('denmark'); closeMenu();">🇩🇰 Đan Mạch</a>
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('switzerland'); closeMenu();">🇨🇭 Thụy Sĩ</a>
-      </div>
-    </div>
-    
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('france'); closeMenu();">🇫🇷 Pháp</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('italy'); closeMenu();">🇮🇹 Ý</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('germany'); closeMenu();">🇩🇪 Đức</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('spain'); closeMenu();">🇪🇸 Tây Ban Nha</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('netherlands'); closeMenu();">🇳🇱 Hà Lan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('norway'); closeMenu();">🇳🇴 Na Uy</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('sweden'); closeMenu();">🇸🇪 Thụy Điển</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('denmark'); closeMenu();">🇩🇰 Đan Mạch</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('switzerland'); closeMenu();">🇨🇭 Thụy Sĩ</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('albania'); closeMenu();">🇦🇱 Albania</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('andorra'); closeMenu();">🇦🇩 Andorra</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('austria'); closeMenu();">🇦🇹 Áo</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('belarus'); closeMenu();">🇧🇾 Belarus</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('belgium'); closeMenu();">🇧🇪 Bỉ</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('bosnia'); closeMenu();">🇧🇦 Bosnia và Herzegovina</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('bulgaria'); closeMenu();">🇧🇬 Bulgaria</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('croatia'); closeMenu();">🇭🇷 Croatia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('czechia'); closeMenu();">🇨🇿 Cộng hòa Séc</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('estonia'); closeMenu();">🇪🇪 Estonia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('finland'); closeMenu();">🇫🇮 Phần Lan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('greece'); closeMenu();">🇬🇷 Hy Lạp</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('hungary'); closeMenu();">🇭🇺 Hungary</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('iceland'); closeMenu();">🇮🇸 Iceland</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('ireland'); closeMenu();">🇮🇪 Ireland</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('kosovo'); closeMenu();">🇽🇰 Kosovo</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('latvia'); closeMenu();">🇱🇻 Latvia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('liechtenstein'); closeMenu();">🇱🇮 Liechtenstein</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('lithuania'); closeMenu();">🇱🇹 Litva</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('luxembourg'); closeMenu();">🇱🇺 Luxembourg</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('malta'); closeMenu();">🇲🇹 Malta</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('moldova'); closeMenu();">🇲🇩 Moldova</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('monaco'); closeMenu();">🇲🇨 Monaco</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('montenegro'); closeMenu();">🇲🇪 Montenegro</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('northmacedonia'); closeMenu();">🇲🇰 Bắc Macedonia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('poland'); closeMenu();">🇵🇱 Ba Lan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('portugal'); closeMenu();">🇵🇹 Bồ Đào Nha</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('romania'); closeMenu();">🇷🇴 Romania</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('sanmarino'); closeMenu();">🇸🇲 San Marino</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('serbia'); closeMenu();">🇷🇸 Serbia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('slovakia'); closeMenu();">🇸🇰 Slovakia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('slovenia'); closeMenu();">🇸🇮 Slovenia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('ukraine'); closeMenu();">🇺🇦 Ukraine</a>
+  </div>
+</div>
+
     <!-- CHÂU ÂU KHÁC -->
     <div class="mt-2">
       <button onclick="toggleSection('europe-other')" class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-indigo-50 transition-colors text-xs font-semibold text-gray-700">
@@ -447,36 +542,167 @@
         <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('uk'); closeMenu();">🇬🇧 Anh (UK)</a>
       </div>
     </div>
-    
-    <!-- CHÂU ĐẠI DƯƠNG -->
-    <div class="mt-2">
-      <button onclick="toggleSection('oceania')" class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-indigo-50 transition-colors text-xs font-semibold text-gray-700">
-        <span>CHÂU ĐẠI DƯƠNG</span>
-        <svg id="oceania-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-        </svg>
-      </button>
-      <div id="oceania-list" class="ml-2 space-y-1 mt-1">
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('australia'); closeMenu();">🇦🇺 Úc</a>
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('newzealand'); closeMenu();">🇳🇿 New Zealand</a>
-      </div>
-    </div>
-    
-    <!-- CHÂU MỸ -->
-    <div class="mt-2">
-      <button onclick="toggleSection('americas')" class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-indigo-50 transition-colors text-xs font-semibold text-gray-700">
-        <span>CHÂU MỸ</span>
-        <svg id="americas-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-        </svg>
-      </button>
-      <div id="americas-list" class="ml-2 space-y-1 mt-1">
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('usa'); closeMenu();">🇺🇸 Mỹ</a>
-        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('canada'); closeMenu();">🇨🇦 Canada</a>
-      </div>
-    </div>
-    
-    <div class="border-t mt-4 pt-4 text-xs text-gray-500">@Nhật - Phiên bản V2.3</div>
+
+<!-- CHÂU PHI -->
+<div class="mt-2">
+  <button onclick="toggleSection('africa')" class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-indigo-50 transition-colors text-xs font-semibold text-gray-700">
+    <span>CHÂU PHI</span>
+    <svg id="africa-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+    </svg>
+  </button>
+  <div id="africa-list" class="ml-2 space-y-1 mt-1">
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('egypt'); closeMenu();">🇪🇬 Ai Cập</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('algeria'); closeMenu();">🇩🇿 Algeria</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('angola'); closeMenu();">🇦🇴 Angola</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('benin'); closeMenu();">🇧🇯 Bờ Biển Ngà</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('botswana'); closeMenu();">🇧🇼 Botswana</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('burkinafaso'); closeMenu();">🇧🇫 Burkina Faso</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('burundi'); closeMenu();">🇧🇮 Burundi</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('caboverde'); closeMenu();">🇨🇻 Cabo Verde</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('cameroon'); closeMenu();">🇨🇲 Cameroon</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('chad'); closeMenu();">🇹🇩 Chad</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('comoros'); closeMenu();">🇰🇲 Comoros</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('congo'); closeMenu();">🇨🇬 Cộng hòa Congo</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('drcongo'); closeMenu();">🇨🇩 Cộng hòa Dân chủ Congo</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('car'); closeMenu();">🇨🇫 Cộng hòa Trung Phi</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('djibouti'); closeMenu();">🇩🇯 Djibouti</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('eritrea'); closeMenu();">🇪🇷 Eritrea</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('eswatini'); closeMenu();">🇸🇿 Eswatini</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('ethiopia'); closeMenu();">🇪🇹 Ethiopia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('gabon'); closeMenu();">🇬🇦 Gabon</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('gambia'); closeMenu();">🇬🇲 Gambia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('ghana'); closeMenu();">🇬🇭 Ghana</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('guinea'); closeMenu();">🇬🇳 Guinea</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('guineabissau'); closeMenu();">🇬🇼 Guinea-Bissau</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('equatorialguinea'); closeMenu();">🇬🇶 Guinea Xích Đạo</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('kenya'); closeMenu();">🇰🇪 Kenya</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('lesotho'); closeMenu();">🇱🇸 Lesotho</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('liberia'); closeMenu();">🇱🇷 Liberia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('libya'); closeMenu();">🇱🇾 Libya</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('madagascar'); closeMenu();">🇲🇬 Madagascar</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('malawi'); closeMenu();">🇲🇼 Malawi</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('mali'); closeMenu();">🇲🇱 Mali</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('morocco'); closeMenu();">🇲🇦 Maroc</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('mauritania'); closeMenu();">🇲🇷 Mauritania</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('mauritius'); closeMenu();">🇲🇺 Mauritius</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('mozambique'); closeMenu();">🇲🇿 Mozambique</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('namibia'); closeMenu();">🇳🇦 Namibia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('niger'); closeMenu();">🇳🇪 Niger</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('nigeria'); closeMenu();">🇳🇬 Nigeria</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('rwanda'); closeMenu();">🇷🇼 Rwanda</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('saotome'); closeMenu();">🇸🇹 São Tomé và Príncipe</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('senegal'); closeMenu();">🇸🇳 Senegal</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('seychelles'); closeMenu();">🇸🇨 Seychelles</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('sierraleone'); closeMenu();">🇸🇱 Sierra Leone</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('somalia'); closeMenu();">🇸🇴 Somalia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('southafrica'); closeMenu();">🇿🇦 Nam Phi</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('southsudan'); closeMenu();">🇸🇸 Nam Sudan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('sudan'); closeMenu();">🇸🇩 Sudan</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('tanzania'); closeMenu();">🇹🇿 Tanzania</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('togo'); closeMenu();">🇹🇬 Togo</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('tunisia'); closeMenu();">🇹🇳 Tunisia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('uganda'); closeMenu();">🇺🇬 Uganda</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('zambia'); closeMenu();">🇿🇲 Zambia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('zimbabwe'); closeMenu();">🇿🇼 Zimbabwe</a>
+  </div>
+</div>
+
+<!-- BẮC MỸ & TRUNG MỸ -->
+<div class="mt-2">
+  <button onclick="toggleSection('northamerica')" class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-indigo-50 transition-colors text-xs font-semibold text-gray-700">
+    <span>BẮC MỸ & TRUNG MỸ</span>
+    <svg id="northamerica-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+    </svg>
+  </button>
+  <div id="northamerica-list" class="ml-2 space-y-1 mt-1">
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('mexico'); closeMenu();">🇲🇽 Mexico</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('belize'); closeMenu();">🇧🇿 Belize</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('costarica'); closeMenu();">🇨🇷 Costa Rica</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('elsalvador'); closeMenu();">🇸🇻 El Salvador</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('guatemala'); closeMenu();">🇬🇹 Guatemala</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('honduras'); closeMenu();">🇭🇳 Honduras</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('nicaragua'); closeMenu();">🇳🇮 Nicaragua</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('panama'); closeMenu();">🇵🇦 Panama</a>
+  </div>
+</div>
+
+<!-- NAM MỸ -->
+<div class="mt-2">
+  <button onclick="toggleSection('southamerica')" class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-indigo-50 transition-colors text-xs font-semibold text-gray-700">
+    <span>NAM MỸ</span>
+    <svg id="southamerica-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+    </svg>
+  </button>
+  <div id="southamerica-list" class="ml-2 space-y-1 mt-1">
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('argentina'); closeMenu();">🇦🇷 Argentina</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('bolivia'); closeMenu();">🇧🇴 Bolivia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('brazil'); closeMenu();">🇧🇷 Brazil</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('chile'); closeMenu();">🇨🇱 Chile</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('colombia'); closeMenu();">🇨🇴 Colombia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('ecuador'); closeMenu();">🇪🇨 Ecuador</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('guyana'); closeMenu();">🇬🇾 Guyana</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('paraguay'); closeMenu();">🇵🇾 Paraguay</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('peru'); closeMenu();">🇵🇪 Peru</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('suriname'); closeMenu();">🇸🇷 Suriname</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('uruguay'); closeMenu();">🇺🇾 Uruguay</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('venezuela'); closeMenu();">🇻🇪 Venezuela</a>
+  </div>
+</div>
+
+<!-- CARIBBEAN -->
+<div class="mt-2">
+  <button onclick="toggleSection('caribbean')" class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-indigo-50 transition-colors text-xs font-semibold text-gray-700">
+    <span>CARIBBEAN</span>
+    <svg id="caribbean-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+    </svg>
+  </button>
+  <div id="caribbean-list" class="ml-2 space-y-1 mt-1">
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('antiguabarbuda'); closeMenu();">🇦🇬 Antigua và Barbuda</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('bahamas'); closeMenu();">🇧
+<a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('bahamas'); closeMenu();">🇧🇸 Bahamas</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('barbados'); closeMenu();">🇧🇧 Barbados</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('cuba'); closeMenu();">🇨🇺 Cuba</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('dominica'); closeMenu();">🇩🇲 Dominica</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('dominicanrepublic'); closeMenu();">🇩🇴 Cộng hòa Dominica</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('grenada'); closeMenu();">🇬🇩 Grenada</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('haiti'); closeMenu();">🇭🇹 Haiti</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('jamaica'); closeMenu();">🇯🇲 Jamaica</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('saintkittsnevis'); closeMenu();">🇰🇳 Saint Kitts và Nevis</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('saintlucia'); closeMenu();">🇱🇨 Saint Lucia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('saintvincent'); closeMenu();">🇻🇨 Saint Vincent và Grenadines</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('trinidadtobago'); closeMenu();">🇹🇹 Trinidad và Tobago</a>
+  </div>
+</div>
+
+<!-- CHÂU ĐẠI DƯƠNG MỞ RỘNG -->
+<div class="mt-2">
+  <button onclick="toggleSection('oceania-extended')" class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-indigo-50 transition-colors text-xs font-semibold text-gray-700">
+    <span>CHÂU ĐẠI DƯƠNG</span>
+    <svg id="oceania-extended-icon" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+    </svg>
+  </button>
+  <div id="oceania-extended-list" class="ml-2 space-y-1 mt-1">
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('fiji'); closeMenu();">🇫🇯 Fiji</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('kiribati'); closeMenu();">🇰🇮 Kiribati</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('micronesia'); closeMenu();">🇫🇲 Liên bang Micronesia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('nauru'); closeMenu();">🇳🇷 Nauru</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('palau'); closeMenu();">🇵🇼 Palau</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('png'); closeMenu();">🇵🇬 Papua New Guinea</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('marshallislands'); closeMenu();">🇲🇭 Quần đảo Marshall</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('solomonislands'); closeMenu();">🇸🇧 Quần đảo Solomon</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('samoa'); closeMenu();">🇼🇸 Samoa</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('tonga'); closeMenu();">🇹🇴 Tonga</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('tuvalu'); closeMenu();">🇹🇻 Tuvalu</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('vanuatu'); closeMenu();">🇻🇺 Vanuatu</a>
+  </div>
+</div>
+ 
+    <div class="border-t mt-4 pt-4 text-xs text-gray-500">@Nhật - Phiên bản V2.4</div>
   </nav>
 </aside>
 
@@ -493,8 +719,198 @@
         </p>
       </header>
 
-<div class="max-w-6xl mx-auto pb-12 px-4">
+<div class="max-w-6xl mx-auto pb-12 px-4 grid md:grid-cols-2 gap-8">
+
   
+<!-- =============================================== -->
+<!-- CHÂU Á -->
+<!-- =============================================== -->
+<section class="mb-12">
+  <button onclick="toggleCountrySection('asia')" class="w-full mb-6">
+    <div class="flex items-center justify-between p-6 bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer">
+      <div class="flex items-center gap-4">
+        <div class="text-6xl">🌏</div>
+        <div class="text-left">
+          <h2 class="text-3xl font-bold text-white mb-1">Châu Á</h2>
+          <p class="text-orange-100 text-sm">50 quốc gia • E-Visa & Visa truyền thống</p>
+        </div>
+      </div>
+      <svg id="asia-arrow" class="w-8 h-8 text-white transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </div>
+  </button>
+  
+  <div id="asia-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="country-card" onclick="openModal('japan')">
+      <div class="country-flag">🇯🇵</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Nhật Bản</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">5-7 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('southkorea')">
+      <div class="country-flag">🇰🇷</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Hàn Quốc</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">5-10 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('china')">
+      <div class="country-flag">🇨🇳</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Trung Quốc</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">5-10 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('singapore')">
+      <div class="country-flag">🇸🇬</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Singapore</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">3-5 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('thailand')">
+      <div class="country-flag">🇹🇭</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Thái Lan</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa 30 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('malaysia')">
+      <div class="country-flag">🇲🇾</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Malaysia</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa 30 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('indonesia')">
+      <div class="country-flag">🇮🇩</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Indonesia</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa 30 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('india')">
+      <div class="country-flag">🇮🇳</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Ấn Độ</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">5-10 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('uae')">
+      <div class="country-flag">🇦🇪</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">UAE</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">3-5 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('israel')">
+      <div class="country-flag">🇮🇱</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Israel</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-20 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('turkey')">
+      <div class="country-flag">🇹🇷</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Thổ Nhĩ Kỳ</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">5-10 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('philippines')">
+      <div class="country-flag">🇵🇭</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Philippines</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">5-7 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('cambodia')">
+      <div class="country-flag">🇰🇭</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Campuchia</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">3-5 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('laos')">
+      <div class="country-flag">🇱🇦</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Lào</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">1-2 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('myanmar')">
+      <div class="country-flag">🇲🇲</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Myanmar</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">5-7 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('brunei')">
+      <div class="country-flag">🇧🇳</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Brunei</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa</span>
+        <span class="badge">14 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('timorleste')">
+      <div class="country-flag">🇹🇱</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Timor-Leste</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">30 ngày</span>
+      </div>
+    </div>
+  </div>
+</section>
+
   <!-- =============================================== -->
   <!-- CHÂU ÂU - SCHENGEN -->
   <!-- =============================================== -->
@@ -514,7 +930,7 @@
       </div>
     </button>
     
-    <div id="europe-schengen-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div id="europe-schengen-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" style="display: none;">
       <!-- Card Pháp -->
       <div class="country-card" onclick="openModal('france')">
         <div class="country-flag">🇫🇷</div>
@@ -649,93 +1065,686 @@
     </div>
   </section>
 
-  <!-- =============================================== -->
-  <!-- CHÂU ĐẠI DƯƠNG -->
-  <!-- =============================================== -->
-  <section class="mb-12">
-    <button onclick="toggleCountrySection('oceania')" class="w-full mb-6">
-      <div class="flex items-center justify-between p-6 bg-gradient-to-r from-teal-500 to-cyan-600 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer">
-        <div class="flex items-center gap-4">
-          <div class="text-6xl">🌏</div>
-          <div class="text-left">
-            <h2 class="text-3xl font-bold text-white mb-1">Châu Đại Dương</h2>
-            <p class="text-teal-100 text-sm">2 quốc gia • E-Visa trực tuyến</p>
-          </div>
-        </div>
-        <svg id="oceania-arrow" class="w-8 h-8 text-white transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-        </svg>
-      </div>
-    </button>
-    
-    <div id="oceania-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Card Úc -->
-      <div class="country-card" onclick="openModal('australia')">
-        <div class="country-flag">🇦🇺</div>
-        <h2 class="text-2xl font-bold text-gray-800 mb-2">Úc</h2>
-        <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
-        <div class="flex gap-2 flex-wrap">
-          <span class="badge">E-Visa</span>
-          <span class="badge">15-25 ngày</span>
+<!-- =============================================== -->
+<!-- CHÂU PHI -->
+<!-- =============================================== -->
+<section class="mb-12">
+  <button onclick="toggleCountrySection('africa')" class="w-full mb-6">
+    <div class="flex items-center justify-between p-6 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer">
+      <div class="flex items-center gap-4">
+        <div class="text-6xl">🦁</div>
+        <div class="text-left">
+          <h2 class="text-3xl font-bold text-white mb-1">Châu Phi</h2>
+          <p class="text-yellow-100 text-sm">54 quốc gia • E-Visa & Visa on Arrival</p>
         </div>
       </div>
-
-      <!-- Card New Zealand -->
-      <div class="country-card" onclick="openModal('newzealand')">
-        <div class="country-flag">🇳🇿</div>
-        <h2 class="text-2xl font-bold text-gray-800 mb-2">New Zealand</h2>
-        <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
-        <div class="flex gap-2 flex-wrap">
-          <span class="badge">E-Visa</span>
-          <span class="badge">20-30 ngày</span>
-        </div>
+      <svg id="africa-arrow" class="w-8 h-8 text-white transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </div>
+  </button>
+  
+  <div id="africa-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="country-card" onclick="openModal('southafrica')">
+      <div class="country-flag">🇿🇦</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Nam Phi</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">15-30 ngày</span>
       </div>
     </div>
-  </section>
 
-  <!-- =============================================== -->
-  <!-- CHÂU MỸ -->
-  <!-- =============================================== -->
-  <section class="mb-12">
-    <button onclick="toggleCountrySection('americas')" class="w-full mb-6">
-      <div class="flex items-center justify-between p-6 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer">
-        <div class="flex items-center gap-4">
-          <div class="text-6xl">🌎</div>
-          <div class="text-left">
-            <h2 class="text-3xl font-bold text-white mb-1">Châu Mỹ</h2>
-            <p class="text-purple-100 text-sm">2 quốc gia • Phỏng vấn & Online</p>
-          </div>
-        </div>
-        <svg id="americas-arrow" class="w-8 h-8 text-white transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-        </svg>
-      </div>
-    </button>
-    
-    <div id="americas-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Card Mỹ -->
-      <div class="country-card" onclick="openModal('usa')">
-        <div class="country-flag">🇺🇸</div>
-        <h2 class="text-2xl font-bold text-gray-800 mb-2">Mỹ</h2>
-        <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
-        <div class="flex gap-2 flex-wrap">
-          <span class="badge">Phỏng vấn</span>
-          <span class="badge">5-10 ngày</span>
-        </div>
-      </div>
-
-      <!-- Card Canada -->
-      <div class="country-card" onclick="openModal('canada')">
-        <div class="country-flag">🇨🇦</div>
-        <h2 class="text-2xl font-bold text-gray-800 mb-2">Canada</h2>
-        <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
-        <div class="flex gap-2 flex-wrap">
-          <span class="badge">Online</span>
-          <span class="badge">30-90 ngày</span>
-        </div>
+    <div class="country-card" onclick="openModal('egypt')">
+      <div class="country-flag">🇪🇬</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Ai Cập</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">7-14 ngày</span>
       </div>
     </div>
-  </section>
+
+    <div class="country-card" onclick="openModal('morocco')">
+      <div class="country-flag">🇲🇦</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Morocco</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-20 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('kenya')">
+      <div class="country-flag">🇰🇪</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Kenya</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">7-14 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('tanzania')">
+      <div class="country-flag">🇹🇿</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Tanzania</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">7-14 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('tunisia')">
+      <div class="country-flag">🇹🇳</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Tunisia</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa</span>
+        <span class="badge">90 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('mauritius')">
+      <div class="country-flag">🇲🇺</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Mauritius</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa</span>
+        <span class="badge">60 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('seychelles')">
+      <div class="country-flag">🇸🇨</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Seychelles</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa</span>
+        <span class="badge">90 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('rwanda')">
+      <div class="country-flag">🇷🇼</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Rwanda</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">5-10 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('uganda')">
+      <div class="country-flag">🇺🇬</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Uganda</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">5-10 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('ghana')">
+      <div class="country-flag">🇬🇭</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Ghana</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">7-14 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('nigeria')">
+      <div class="country-flag">🇳🇬</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Nigeria</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-20 ngày</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- BẮC MỸ & TRUNG MỸ -->
+<!-- =============================================== -->
+<section class="mb-12">
+  <button onclick="toggleCountrySection('northamerica')" class="w-full mb-6">
+    <div class="flex items-center justify-between p-6 bg-gradient-to-r from-green-500 to-teal-600 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer">
+      <div class="flex items-center gap-4">
+        <div class="text-6xl">🌎</div>
+        <div class="text-left">
+          <h2 class="text-3xl font-bold text-white mb-1">Bắc Mỹ & Trung Mỹ</h2>
+          <p class="text-green-100 text-sm">8 quốc gia • Visa & E-Visa</p>
+        </div>
+      </div>
+      <svg id="northamerica-arrow" class="w-8 h-8 text-white transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </div>
+  </button>
+  
+  <div id="northamerica-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="country-card" onclick="openModal('mexico')">
+      <div class="country-flag">🇲🇽</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Mexico</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">10-20 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('costarica')">
+      <div class="country-flag">🇨🇷</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Costa Rica</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('panama')">
+      <div class="country-flag">🇵🇦</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Panama</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('guatemala')">
+      <div class="country-flag">🇬🇹</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Guatemala</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('belize')">
+      <div class="country-flag">🇧🇿</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Belize</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('honduras')">
+      <div class="country-flag">🇭🇳</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Honduras</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('elsalvador')">
+      <div class="country-flag">🇸🇻</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">El Salvador</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('nicaragua')">
+      <div class="country-flag">🇳🇮</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Nicaragua</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">1-3 ngày</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- NAM MỸ -->
+<!-- =============================================== -->
+<section class="mb-12">
+  <button onclick="toggleCountrySection('southamerica')" class="w-full mb-6">
+    <div class="flex items-center justify-between p-6 bg-gradient-to-r from-emerald-500 to-green-600 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer">
+      <div class="flex items-center gap-4">
+        <div class="text-6xl">🌴</div>
+        <div class="text-left">
+          <h2 class="text-3xl font-bold text-white mb-1">Nam Mỹ</h2>
+          <p class="text-emerald-100 text-sm">12 quốc gia • Visa truyền thống</p>
+        </div>
+      </div>
+      <svg id="southamerica-arrow" class="w-8 h-8 text-white transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </div>
+  </button>
+  
+  <div id="southamerica-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="country-card" onclick="openModal('brazil')">
+      <div class="country-flag">🇧🇷</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Brazil</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">15-30 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('argentina')">
+      <div class="country-flag">🇦🇷</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Argentina</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">10-20 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('chile')">
+      <div class="country-flag">🇨🇱</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Chile</h2>
+      <p class="text-gray-600 mb-4">
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">10-20 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('colombia')">
+      <div class="country-flag">🇨🇴</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Colombia</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('peru')">
+      <div class="country-flag">🇵🇪</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Peru</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('ecuador')">
+      <div class="country-flag">🇪🇨</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Ecuador</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa</span>
+        <span class="badge">90 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('bolivia')">
+      <div class="country-flag">🇧🇴</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Bolivia</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">30 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('uruguay')">
+      <div class="country-flag">🇺🇾</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Uruguay</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa</span>
+        <span class="badge">90 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('paraguay')">
+      <div class="country-flag">🇵🇾</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Paraguay</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('venezuela')">
+      <div class="country-flag">🇻🇪</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Venezuela</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">15-25 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('guyana')">
+      <div class="country-flag">🇬🇾</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Guyana</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('suriname')">
+      <div class="country-flag">🇸🇷</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Suriname</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">7-14 ngày</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CARIBBEAN -->
+<!-- =============================================== -->
+<section class="mb-12">
+  <button onclick="toggleCountrySection('caribbean')" class="w-full mb-6">
+    <div class="flex items-center justify-between p-6 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer">
+      <div class="flex items-center gap-4">
+        <div class="text-6xl">🏝️</div>
+        <div class="text-left">
+          <h2 class="text-3xl font-bold text-white mb-1">Caribbean</h2>
+          <p class="text-cyan-100 text-sm">13 quốc gia • Visa & Miễn visa</p>
+        </div>
+      </div>
+      <svg id="caribbean-arrow" class="w-8 h-8 text-white transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </div>
+  </button>
+  
+  <div id="caribbean-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="country-card" onclick="openModal('cuba')">
+      <div class="country-flag">🇨🇺</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Cuba</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Tourist Card</span>
+        <span class="badge">5-10 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('dominicanrepublic')">
+      <div class="country-flag">🇩🇴</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Cộng hòa Dominica</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('jamaica')">
+      <div class="country-flag">🇯🇲</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Jamaica</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('bahamas')">
+      <div class="country-flag">🇧🇸</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Bahamas</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('barbados')">
+      <div class="country-flag">🇧🇧</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Barbados</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('trinidadtobago')">
+      <div class="country-flag">🇹🇹</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Trinidad và Tobago</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('haiti')">
+      <div class="country-flag">🇭🇹</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Haiti</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-20 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('grenada')">
+      <div class="country-flag">🇬🇩</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Grenada</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('saintlucia')">
+      <div class="country-flag">🇱🇨</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Saint Lucia</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('saintvincent')">
+      <div class="country-flag">🇻🇨</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Saint Vincent và Grenadines</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('antiguabarbuda')">
+      <div class="country-flag">🇦🇬</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Antigua và Barbuda</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">E-Visa</span>
+        <span class="badge">5-10 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('saintkittsnevis')">
+      <div class="country-flag">🇰🇳</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Saint Kitts và Nevis</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('dominica')">
+      <div class="country-flag">🇩🇲</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Dominica</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CHÂU ĐẠI DƯƠNG MỞ RỘNG -->
+<!-- =============================================== -->
+<section class="mb-12">
+  <button onclick="toggleCountrySection('oceania-extended')" class="w-full mb-6">
+    <div class="flex items-center justify-between p-6 bg-gradient-to-r from-sky-500 to-blue-600 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer">
+      <div class="flex items-center gap-4">
+        <div class="text-6xl">🌺</div>
+        <div class="text-left">
+          <h2 class="text-3xl font-bold text-white mb-1">Châu Đại Dương</h2>
+          <p class="text-sky-100 text-sm">12 quốc gia • E-Visa & Visa on Arrival</p>
+        </div>
+      </div>
+      <svg id="oceania-extended-arrow" class="w-8 h-8 text-white transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </div>
+  </button>
+  
+  <div id="oceania-extended-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="country-card" onclick="openModal('fiji')">
+      <div class="country-flag">🇫🇯</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Fiji</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa</span>
+        <span class="badge">120 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('png')">
+      <div class="country-flag">🇵🇬</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Papua New Guinea</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">60 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('samoa')">
+      <div class="country-flag">🇼🇸</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Samoa</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">60 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('tonga')">
+      <div class="country-flag">🇹🇴</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Tonga</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">31 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('vanuatu')">
+      <div class="country-flag">🇻🇺</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Vanuatu</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa</span>
+        <span class="badge">90 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('solomonislands')">
+      <div class="country-flag">🇸🇧</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Quần đảo Solomon</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">90 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('micronesia')">
+      <div class="country-flag">🇫🇲</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Liên bang Micronesia</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Miễn visa</span>
+        <span class="badge">30 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('palau')">
+      <div class="country-flag">🇵🇼</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Palau</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">30 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('marshallislands')">
+      <div class="country-flag">🇲🇭</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Quần đảo Marshall</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">90 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('kiribati')">
+      <div class="country-flag">🇰🇮</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Kiribati</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">30 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('tuvalu')">
+      <div class="country-flag">🇹🇻</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Tuvalu</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa on Arrival</span>
+        <span class="badge">30 ngày</span>
+      </div>
+    </div>
+
+    <div class="country-card" onclick="openModal('nauru')">
+      <div class="country-flag">🇳🇷</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Nauru</h2>
+      <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="badge">Visa truyền thống</span>
+        <span class="badge">10-15 ngày</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 </div>
 
@@ -4054,7 +5063,7 @@
 
 
   <footer class="text-center py-8 text-gray-600">
-    <p>© 2025 Tứ Nhật - Visa · Cẩm nang hồ sơ V2.3 </p>
+    <p>© 2025 Tứ Nhật - Visa · Cẩm nang hồ sơ V2.4 </p>
 <p> Tất cả thông tin mang tính tham khảo, cần kiểm tra lại với chuyên viên Visa với từng nước để biết yêu cầu cụ thể chính xác cho từng trường hợp.</p>
     <p class="text-sm mt-2">Kiểm tra yêu cầu Đại sứ quán/Lãnh sự quán trước khi nộp hồ sơ</p>
   </footer>
@@ -4232,7 +5241,7 @@ function toggleCountrySection(sectionId) {
 
 // Initialize all sections as open on page load
 document.addEventListener('DOMContentLoaded', function() {
-  const sections = ['europe-schengen', 'europe-other', 'oceania', 'americas'];
+  const sections = ['schengen', 'europe-other', 'oceania', ,'asia','africa','northamerica','southamerica','caribbean','oceania-extended'];
   sections.forEach(section => {
     const grid = document.getElementById(section + '-grid');
     const arrow = document.getElementById(section + '-arrow');
