@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Index Hidden Runner</title>
+  <script>
+    async function loadIndexHidden() {
+      try {
+        // 1. Fetch nội dung index.html
+        const html = await fetch("index.html").then(r => r.text());
+
+        // 2. Tạo DOM ẩn
+        const container = document.createElement("div");
+        container.style.display = "none";
+        container.innerHTML = html;
+        document.body.appendChild(container);
+
+        // 3. Lấy và chạy tất cả <script> bên trong index
+        const scripts = container.querySelectorAll("script");
+
+        for (let oldScript of scripts) {
+          if (oldScript.src) {
+            // Script dạng src=""
+            const newScript = document.createElement("script");
+            newScript.src = oldScript.src;
+            document.body.appendChild(newScript);
+          } else {
+            // Script inline
+            eval(oldScript.innerText);
+          }
+        }
+
+        console.log("✅ Đang chạy cài đặt.");
+      } catch (e) {
+        console.error("Lỗi tải index:", e);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", loadIndexHidden);
+  </script>
+</head>
+
+<body>
+  <p>✅ Đang chạy cài đặt của index.html… (index không hiển thị)</p>
+</body>
+</html>
