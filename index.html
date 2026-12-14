@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Tứ Nhật - Visa · Cẩm nang hồ sơ Visa quốc tế V2.5</title>
-  <meta name="description" content="Cẩm nang hồ sơ Visa quốc tế - Tra cứu thủ tục visa, hồ sơ và quy trình xin visa chi tiết cho từng quốc gia.">
+  <title>Tứ Nhật Visa · Cẩm nang hồ sơ quốc tế</title>
+  <meta name="description" content="Tra cứu hồ sơ visa theo quốc gia, hiểu rõ giấy tờ cần chuẩn bị và chủ động hơn trước ngày khởi hành.">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./favicon.ico" sizes="any">
-  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' fill='%23193b38'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Georgia' font-size='24' fill='%23f5f2eb'%3ET%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f5f2eb">
   <script src="https://cdn.tailwindcss.com"></script>
 <style>
     :root{
@@ -391,11 +391,723 @@
     }
 </style>
 
+<style>
+  :root {
+    --ink: #172a2a;
+    --ink-soft: #445454;
+    --paper: #f5f2eb;
+    --surface: #fffefa;
+    --line: #deddd3;
+    --forest: #193b38;
+    --forest-deep: #102b2a;
+    --accent: #c97745;
+    --accent-light: #f0c5a5;
+    --shadow-soft: 0 14px 40px rgba(28, 44, 41, .07);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    color: var(--ink);
+    background: var(--paper) !important;
+    font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select {
+    font: inherit;
+  }
+
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+  .country-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .content-wrap {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 4rem) 2rem;
+  }
+
+  #contentWrap > .container {
+    width: 100%;
+    max-width: 1280px !important;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 !important;
+  }
+
+  .site-topbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(23, 42, 42, .13);
+    padding: .8rem 0 .8rem 3.6rem;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--forest);
+    color: var(--forest);
+    font: 600 1.05rem/1 Georgia, serif;
+    transform: rotate(-4deg);
+  }
+
+  .brand-copy strong, .brand-copy small {
+    display: block;
+  }
+
+  .brand-copy strong {
+    font: 700 .95rem/1.2 Georgia, "Times New Roman", serif;
+    letter-spacing: .03em;
+  }
+
+  .brand-copy small, .topbar-note {
+    color: #64716c;
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .topbar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .7rem 0 .7rem .8rem;
+    color: var(--forest);
+    text-decoration: none;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    border-bottom: 1px solid var(--accent);
+    transition: color .18s ease, border-color .18s ease;
+  }
+
+  .topbar-link:hover {
+    color: var(--accent);
+    border-color: var(--forest);
+  }
+
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    top: 1.25rem;
+    left: max(1rem, calc((100vw - 1280px) / 2));
+    display: grid;
+    place-items: center;
+    padding: .55rem;
+    color: var(--forest);
+    background: var(--paper);
+    border: 1px solid rgba(23, 42, 42, .2);
+    border-radius: 3px;
+    box-shadow: none;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+  }
+
+  .menu-toggle:hover {
+    color: white;
+    background: var(--forest);
+    transform: translateY(-1px);
+  }
+
+  .menu-toggle.shifted {
+    left: 294px;
+  }
+
+  .sidebar {
+    background: var(--surface);
+    box-shadow: 16px 0 50px rgba(17, 35, 33, .13);
+    padding-top: 1.2rem;
+  }
+
+  .sidebar nav a, .sidebar nav button {
+    color: var(--ink-soft);
+    border-radius: 3px;
+  }
+
+  .sidebar nav a:hover, .sidebar nav button:hover {
+    color: var(--forest);
+    background: #e9eee8;
+  }
+
+  .overlay {
+    background: rgba(15, 32, 30, .45);
+    backdrop-filter: blur(2px);
+  }
+
+  #home {
+    min-height: 390px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    margin: 2rem 0 1.6rem !important;
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem) !important;
+    text-align: left;
+    color: white;
+    background: var(--forest-deep);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  #home::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 420px;
+    height: 420px;
+    top: -250px;
+    left: 33%;
+    border: 1px solid rgba(240, 197, 165, .16);
+    border-radius: 50%;
+    box-shadow: 0 0 0 42px rgba(240, 197, 165, .025), 0 0 0 85px rgba(240, 197, 165, .02);
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin: 0 0 1.2rem;
+    color: var(--accent-light);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    width: 28px;
+    height: 1px;
+    content: "";
+    background: var(--accent);
+  }
+
+  #home h1 {
+    max-width: 660px;
+    margin: 0 0 1rem;
+    color: #fff !important;
+    font: 500 clamp(2.45rem, 5vw, 4.4rem)/1.04 Georgia, "Times New Roman", serif;
+    letter-spacing: -.045em;
+  }
+
+  #home .hero-description {
+    max-width: 520px;
+    margin: 0;
+    color: rgba(255,255,255,.75);
+    font-size: clamp(.95rem, 1.5vw, 1.08rem);
+    line-height: 1.7;
+  }
+
+  .destination-search {
+    max-width: 580px;
+    margin-top: 2rem;
+  }
+
+  .destination-search label {
+    display: block;
+    margin-bottom: .55rem;
+    color: rgba(255,255,255,.72);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+  }
+
+  .search-row {
+    display: flex;
+    align-items: stretch;
+    min-height: 58px;
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,.2);
+  }
+
+  .search-row svg {
+    flex: 0 0 auto;
+    align-self: center;
+    margin: 0 .9rem 0 1.05rem;
+    color: #78837c;
+  }
+
+  .search-row input {
+    width: 100%;
+    min-width: 0;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-size: .92rem;
+  }
+
+  .search-row input::placeholder {
+    color: #909890;
+  }
+
+  .search-row button {
+    flex: 0 0 auto;
+    padding: 0 1.2rem;
+    color: white;
+    background: var(--accent);
+    border: 0;
+    cursor: pointer;
+    font-size: .8rem;
+    font-weight: 700;
+    transition: background .18s ease;
+  }
+
+  .search-row button:hover {
+    background: #aa5e34;
+  }
+
+  .search-hint {
+    min-height: 1.2rem;
+    margin: .55rem 0 0;
+    color: rgba(255,255,255,.64);
+    font-size: .72rem;
+  }
+
+  .route-art {
+    width: 100%;
+    max-width: 410px;
+    justify-self: end;
+    color: var(--accent-light);
+  }
+
+  .route-art svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  #destinations {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.4rem 0 3rem;
+  }
+
+  .destination-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .destination-heading .eyebrow {
+    margin-bottom: .55rem;
+    color: #8c573b;
+  }
+
+  .destination-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font: 500 clamp(1.65rem, 3vw, 2.35rem)/1.15 Georgia, "Times New Roman", serif;
+    letter-spacing: -.025em;
+  }
+
+  .destination-heading p {
+    margin: 0 0 .15rem;
+    color: #69756e;
+    font-size: .83rem;
+  }
+
+  #destinations > section {
+    margin: 0 0 1.25rem;
+  }
+
+  #destinations > section > button {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  #destinations > section > [id$="-grid"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  #destinations > section > button > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 106px;
+    padding: 1.2rem 1.5rem !important;
+    color: white;
+    background: var(--forest) !important;
+    background-image: none !important;
+    border: 0;
+    border-left: 4px solid var(--accent);
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    transition: background .18s ease;
+  }
+
+  #destinations > section > button:hover > div {
+    background: #234b46 !important;
+  }
+
+  #destinations > section > button > div > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  #destinations > section > button > div > div:first-child > div:first-child {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: var(--accent-light);
+    font-size: 1.8rem !important;
+    border: 1px solid rgba(255,255,255,.23);
+  }
+
+  #destinations > section > button h2 {
+    margin: 0 0 .25rem;
+    color: white;
+    font: 500 1.35rem/1.2 Georgia, "Times New Roman", serif;
+  }
+
+  #destinations > section > button p {
+    margin: 0;
+    color: rgba(255,255,255,.69);
+    font-size: .75rem;
+  }
+
+  #destinations > section > button svg {
+    width: 22px;
+    height: 22px;
+    color: var(--accent-light);
+  }
+
+  #destinations .country-card {
+    min-width: 0;
+    min-height: 190px;
+    padding: 1.25rem 1.35rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    box-shadow: none;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+
+  #destinations .country-card::before {
+    display: none;
+  }
+
+  #destinations .country-card:hover {
+    transform: translateY(-3px);
+    border-color: #9caa9d;
+    box-shadow: var(--shadow-soft);
+  }
+
+  #destinations .country-flag {
+    margin: 0 0 .75rem;
+    font-size: 1.85rem !important;
+    line-height: 1;
+  }
+
+  #destinations .country-card h2 {
+    margin: 0 0 .45rem;
+    color: var(--ink);
+    font: 600 1.12rem/1.3 Georgia, "Times New Roman", serif;
+  }
+
+  #destinations .country-card p {
+    margin: 0 0 1rem;
+    color: #66736c;
+    font-size: .79rem;
+    line-height: 1.5;
+  }
+
+  #destinations .badge {
+    padding: .3rem .55rem;
+    color: #35564c;
+    background: #e9efe9;
+    border-radius: 2px;
+    font-size: .68rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  #destinations .country-card > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+  }
+
+  .country-card[hidden], #destinations > section[hidden] {
+    display: none !important;
+  }
+
+  .menu-toggle svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  #pwa-install-btn {
+    padding: .7rem 1rem !important;
+    color: white !important;
+    background: var(--forest) !important;
+    border: 1px solid rgba(255,255,255,.25) !important;
+    border-radius: 3px !important;
+    box-shadow: 0 8px 24px rgba(16, 43, 42, .2) !important;
+    animation: none !important;
+    font-size: .78rem !important;
+    letter-spacing: .01em;
+    transition: background .18s ease, transform .18s ease !important;
+  }
+
+  #pwa-install-btn:hover {
+    background: #28564e !important;
+    box-shadow: 0 8px 24px rgba(16, 43, 42, .2) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .modal {
+    background: rgba(12, 27, 26, .72);
+    backdrop-filter: blur(3px);
+  }
+
+  .modal-content {
+    background: var(--paper);
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 3px;
+    box-shadow: 0 28px 90px rgba(0,0,0,.28);
+  }
+
+  .modal-header {
+    background: var(--forest);
+    border-radius: 0;
+  }
+
+  .notice-dialog {
+    position: relative;
+    width: min(100%, 520px);
+    margin: auto;
+    padding: clamp(1.6rem, 5vw, 2.5rem);
+    color: var(--ink);
+    background: var(--surface);
+    border-top: 3px solid var(--accent);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .notice-dialog .eyebrow {
+    color: #8c573b;
+  }
+
+  .notice-dialog h2 {
+    margin: 0 2.5rem 1rem 0;
+    color: var(--ink);
+    font: 500 1.8rem/1.15 Georgia, "Times New Roman", serif;
+  }
+
+  .notice-dialog .close-modal {
+    color: var(--ink);
+    background: #e9eee8;
+  }
+
+  .notice-dialog .close-modal:hover {
+    color: white;
+    background: var(--forest);
+    transform: none;
+  }
+
+  .notice-copy {
+    color: var(--ink-soft);
+    font-size: .92rem;
+    line-height: 1.7;
+  }
+
+  .notice-confirm {
+    min-height: 44px;
+    margin-top: .8rem;
+    padding: .65rem 1.1rem;
+    color: white;
+    background: var(--forest);
+    border: 0;
+    cursor: pointer;
+    font-size: .82rem;
+    font-weight: 700;
+    transition: background .18s ease;
+  }
+
+  .notice-confirm:hover {
+    background: #28564e;
+  }
+
+  .section-title {
+    color: var(--forest) !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    box-shadow: none;
+  }
+
+  footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.8rem 0 2.5rem !important;
+    color: #69756e !important;
+    border-top: 1px solid var(--line);
+    font-size: .78rem;
+    line-height: 1.7;
+  }
+
+  footer p:first-child {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  @media (max-width: 760px) {
+    .content-wrap {
+      padding: 0 1rem 1.5rem;
+    }
+
+    .site-topbar {
+      min-height: 70px;
+      padding-left: 3.25rem;
+    }
+
+    .topbar-note {
+      display: none;
+    }
+
+    .menu-toggle {
+      top: .85rem;
+      left: 1rem;
+    }
+
+    .menu-toggle.shifted {
+      left: calc(min(280px, 85vw) + 1rem);
+    }
+
+    #home {
+      min-height: 0;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 1rem 0 1.2rem !important;
+      padding: 2.25rem 1.4rem !important;
+    }
+
+    #home h1 {
+      font-size: clamp(2.2rem, 9vw, 3.3rem) !important;
+    }
+
+    .route-art {
+      width: min(100%, 300px);
+      justify-self: center;
+      opacity: .8;
+    }
+
+    #destinations {
+      padding-top: 1rem;
+    }
+
+    #destinations > section > button > div {
+      min-height: 90px;
+      padding: 1rem !important;
+    }
+
+    #destinations > section > [id$="-grid"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    #destinations > section > button h2 {
+      font-size: 1.15rem;
+    }
+
+    #destinations .country-card {
+      min-height: 0;
+    }
+
+    footer {
+      padding: 1.5rem 0 2rem !important;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand-copy small {
+      font-size: .57rem;
+      letter-spacing: .08em;
+    }
+
+    .topbar-link {
+      padding-left: .3rem;
+      font-size: .69rem;
+    }
+
+    .search-row {
+      min-height: 52px;
+    }
+
+    .search-row svg {
+      margin: 0 .55rem 0 .7rem;
+    }
+
+    .search-row button {
+      padding: 0 .75rem;
+    }
+
+    .destination-heading {
+      align-items: start;
+      flex-direction: column;
+    }
+
+    #destinations > section > [id$="-grid"] {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+
 
 </head>
-<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+<body class="min-h-screen">
   
-  <button class="menu-toggle" id="menuToggle">
+  <button class="menu-toggle" id="menuToggle" aria-label="Mở danh mục điểm đến" aria-controls="sidebar" aria-expanded="false">
     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="3" y1="12" x2="21" y2="12"></line>
       <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -406,9 +1118,9 @@
   <div class="overlay" id="overlay"></div>
 <aside class="sidebar" id="sidebar">
   <div class="flex items-center gap-3 mb-6">
-    <div class="w-10 h-10 bg-indigo-600 rounded-md flex items-center justify-center text-white font-bold">NV</div>
+    <div class="w-10 h-10 bg-indigo-600 rounded-md flex items-center justify-center text-white font-bold">TN</div>
     <div>
-      <div class="text-sm font-bold">Visa Guide</div>
+      <div class="text-sm font-bold">Tứ Nhật · Visa</div>
       <div class="text-xs text-gray-500">Cẩm nang Visa quốc tế</div>
     </div>
   </div>
@@ -570,7 +1282,7 @@
   </div>
 </div>
  
-    <div class="border-t mt-4 pt-4 text-xs text-gray-500">@Nhật - Phiên bản V2.5
+    <div class="border-t mt-4 pt-4 text-xs text-gray-500">Tứ Nhật · Cẩm nang visa
     </div>
   </nav>
 </aside>
@@ -578,17 +1290,64 @@
 
   <main class="content-wrap" id="contentWrap">
     <div class="container mx-auto px-2" style="max-width: 1200px;">
-      
-      <header id="home" class="text-center py-14 mt-14">
-        <h1 class="text-5xl font-bold mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-          Cẩm nang hồ sơ Visa quốc tế
-        </h1>
-        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Tra cứu chi tiết yêu cầu hồ sơ visa theo từng quốc gia - Đầy đủ, chính xác, dễ hiểu
-        </p>
+      <div class="site-topbar">
+        <a class="brand-link" href="#home" aria-label="Tứ Nhật Visa - về đầu trang">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span class="brand-copy"><strong>TỨ NHẬT · VISA</strong><small>Cẩm nang hành trình</small></span>
+        </a>
+        <span class="topbar-note">Thông tin hồ sơ theo từng điểm đến</span>
+        <a class="topbar-link" href="#destinations">Khám phá điểm đến <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <header id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Cẩm nang visa quốc tế</p>
+          <h1>Đi xa hơn, với hồ sơ vững vàng.</h1>
+          <p class="hero-description">
+            Tra cứu yêu cầu visa theo từng quốc gia, hiểu rõ giấy tờ cần chuẩn bị và chủ động hơn trước ngày khởi hành.
+          </p>
+          <form class="destination-search" id="destinationSearch" role="search">
+            <label for="destinationQuery">Bạn đang dự định đến đâu?</label>
+            <div class="search-row">
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path>
+              </svg>
+              <input id="destinationQuery" name="destination" type="search" placeholder="Ví dụ: Nhật Bản, Schengen, Mỹ..." autocomplete="off">
+              <button type="submit">Tìm kiếm</button>
+            </div>
+            <p class="search-hint" id="searchStatus" aria-live="polite">Tìm theo tên quốc gia hoặc loại visa.</p>
+          </form>
+        </div>
+        <div class="route-art" aria-hidden="true">
+          <svg viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M37 213C87 203 93 141 148 145C198 149 198 217 252 206C302 195 312 103 379 89" stroke="#C97745" stroke-width="1.5" stroke-dasharray="4 7"/>
+            <circle cx="37" cy="213" r="5" fill="#F0C5A5"/>
+            <circle cx="148" cy="145" r="5" fill="#F0C5A5"/>
+            <circle cx="252" cy="206" r="5" fill="#F0C5A5"/>
+            <circle cx="379" cy="89" r="6" fill="#C97745"/>
+            <path d="M44 210 62 192M154 144l15-19M257 203l20-20M374 84l12-15" stroke="#F0C5A5" stroke-width="1"/>
+            <g transform="rotate(-8 205 124)">
+              <rect x="101" y="46" width="205" height="158" rx="3" fill="#F5F2EB"/>
+              <rect x="113" y="58" width="181" height="134" rx="1" stroke="#A9B2A5" stroke-width="1"/>
+              <path d="M130 81h73M130 92h45M130 173h57" stroke="#B5BDB1" stroke-width="1"/>
+              <circle cx="239" cy="123" r="34" stroke="#C97745" stroke-width="2" stroke-dasharray="2 3"/>
+              <circle cx="239" cy="123" r="23" stroke="#C97745" stroke-width="1"/>
+              <path d="m227 123 8 8 17-19" stroke="#193B38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="130" y="116" fill="#193B38" font-family="Georgia,serif" font-size="12" letter-spacing="2">PASSPORT</text>
+              <text x="130" y="132" fill="#66736C" font-family="Arial,sans-serif" font-size="6" letter-spacing="1.4">TRAVEL DOCUMENT</text>
+              <path d="M129 151h41" stroke="#D3D7CF" stroke-width="1"/>
+            </g>
+            <path d="M55 247h90M55 256h52M306 247h58M306 256h34" stroke="#73837A" stroke-width="1"/>
+            <text x="55" y="278" fill="#B5C0B6" font-family="Arial,sans-serif" font-size="8" letter-spacing="2.2">PREPARE · APPLY · DEPART</text>
+          </svg>
+        </div>
       </header>
 
-<div class="max-w-6xl mx-auto pb-12 px-4 grid md:grid-cols-2 gap-8">
+<div id="destinations" class="max-w-6xl mx-auto pb-12 px-4 grid md:grid-cols-2 gap-8">
+  <div class="destination-heading">
+    <div><p class="eyebrow">Chọn điểm đến</p><h2>Hồ sơ theo từng khu vực</h2></div>
+    <p>Chọn quốc gia để xem hướng dẫn chi tiết.</p>
+  </div>
 
   
 <!-- =============================================== -->
@@ -8135,7 +8894,7 @@
 
 <!-- PHẦN DƯỚI -->
   <footer class="text-center py-8 text-gray-600">
-    <p>© 2025 Tứ Nhật - Visa · Cẩm nang hồ sơ V2.5 </p>
+    <p>© 2026 Tứ Nhật Visa · Cẩm nang hồ sơ quốc tế</p>
 <p> Tất cả thông tin mang tính tham khảo, cần kiểm tra lại với chuyên viên Visa với từng nước để biết yêu cầu cụ thể chính xác cho từng trường hợp.</p>
     <p class="text-sm mt-2">Kiểm tra yêu cầu Đại sứ quán/Lãnh sự quán trước khi nộp hồ sơ</p>
   </footer>
@@ -8153,6 +8912,7 @@
       overlay.classList.toggle('active');
       contentWrap.classList.toggle('shifted');
       menuToggle.classList.toggle('shifted');
+      menuToggle.setAttribute('aria-expanded', sidebar.classList.contains('open'));
     }
 
     function closeMenu() {
@@ -8160,6 +8920,7 @@
       overlay.classList.remove('active');
       contentWrap.classList.remove('shifted');
       menuToggle.classList.remove('shifted');
+      menuToggle.setAttribute('aria-expanded', 'false');
     }
 
     menuToggle.addEventListener('click', toggleMenu);
@@ -8171,21 +8932,59 @@
       if (modal) {
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
+        return;
       }
+
+      const trigger = Array.from(document.querySelectorAll('[onclick]')).find(element =>
+        (element.getAttribute('onclick') || '').includes(`openModal('${country}')`)
+      );
+      const countryCard = Array.from(document.querySelectorAll('.country-card')).find(card =>
+        (card.getAttribute('onclick') || '').includes(`openModal('${country}')`)
+      );
+      const countryName = countryCard?.querySelector('h2')?.textContent.trim()
+        || trigger?.textContent.trim().replace(/^\p{Extended_Pictographic}\s*/u, '')
+        || country;
+
+      let notice = document.getElementById('modal-notice');
+      if (!notice) {
+        notice = document.createElement('div');
+        notice.id = 'modal-notice';
+        notice.className = 'modal';
+        notice.setAttribute('role', 'dialog');
+        notice.setAttribute('aria-modal', 'true');
+        notice.setAttribute('aria-labelledby', 'notice-title');
+        notice.innerHTML = `
+          <div class="notice-dialog">
+            <button type="button" class="close-modal" aria-label="Đóng thông báo" onclick="closeModal('notice')">&times;</button>
+            <p class="eyebrow">Thông tin điểm đến</p>
+            <h2 id="notice-title"></h2>
+            <p class="notice-copy">Cẩm nang đang cập nhật hướng dẫn chi tiết cho điểm đến này. Trước khi chuẩn bị hồ sơ, vui lòng kiểm tra yêu cầu mới nhất trên trang của Đại sứ quán hoặc cơ quan lãnh sự có thẩm quyền.</p>
+            <button type="button" class="notice-confirm" onclick="closeModal('notice')">Đã hiểu</button>
+          </div>`;
+        notice.addEventListener('click', event => {
+          if (event.target === notice) closeModal('notice');
+        });
+        document.body.appendChild(notice);
+      }
+
+      notice.querySelector('#notice-title').textContent = countryName;
+      notice.classList.add('active');
+      notice.querySelector('.close-modal').focus();
+      document.body.style.overflow = 'hidden';
     }
 
     function closeModal(country) {
       const modal = document.getElementById('modal-' + country);
-      if (modal) {modal.classList.remove('active');
-document.body.style.overflow = 'auto';
-}
+      if (!modal) return;
+      modal.classList.remove('active');
+      document.body.style.overflow = document.querySelector('.modal.active') ? 'hidden' : '';
 }
 // Close modal when clicking outside
 document.querySelectorAll('.modal').forEach(modal => {
   modal.addEventListener('click', function(e) {
     if (e.target === this) {
       this.classList.remove('active');
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = document.querySelector('.modal.active') ? 'hidden' : '';
     }
   });
 });
@@ -8195,8 +8994,9 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
     document.querySelectorAll('.modal.active').forEach(modal => {
       modal.classList.remove('active');
-      document.body.style.overflow = 'auto';
+    document.body.style.overflow = '';
     });
+    closeMenu();
   }
 });
 
@@ -8286,24 +9086,25 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 function toggleSection(sectionId) {
   const list = document.getElementById(sectionId + '-list');
   const icon = document.getElementById(sectionId + '-icon');
+  if (!list) return;
   
   if (list.style.display === 'none') {
     list.style.display = 'block';
-    icon.classList.remove('rotate-[-90deg]');
+    if (icon) icon.style.transform = 'rotate(0deg)';
   } else {
     list.style.display = 'none';
-    icon.classList.add('rotate-[-90deg]');
+    if (icon) icon.style.transform = 'rotate(-90deg)';
   }
 }
 
 // Initialize all sections as open on page load
 document.addEventListener('DOMContentLoaded', function() {
-  const sections = ['schengen', 'europe-other', 'oceania', ,'asia','africa','northamerica','southamerica','caribbean','oceania-extended'];
+  const sections = ['schengen', 'europe-other', 'oceania', 'asia', 'africa', 'northamerica', 'southamerica', 'caribbean', 'oceania-extended'];
   sections.forEach(section => {
     const list = document.getElementById(section + '-list');
-    const arrow = document.getElementById(section + '-arrow');
+    const arrow = document.getElementById(section + '-icon');
     if (list) list.style.display = 'none';
-    if (arrow) arrow.style.transform = 'rotate(-180deg)';
+    if (arrow) arrow.style.transform = 'rotate(-90deg)';
   });
 });
 
@@ -8311,19 +9112,23 @@ document.addEventListener('DOMContentLoaded', function() {
 function toggleCountrySection(sectionId) {
   const grid = document.getElementById(sectionId + '-grid');
   const arrow = document.getElementById(sectionId + '-arrow');
+  const button = document.querySelector(`#destinations > section > button[onclick*="${sectionId}"]`);
+  if (!grid) return;
   
   if (grid.style.display === 'none') {
     grid.style.display = 'grid';
     arrow.style.transform = 'rotate(0deg)';
+    button?.setAttribute('aria-expanded', 'true');
   } else {
     grid.style.display = 'none';
     arrow.style.transform = 'rotate(-180deg)';
+    button?.setAttribute('aria-expanded', 'false');
   }
 }
 
 // Initialize all sections as open on page load
 document.addEventListener('DOMContentLoaded', function() {
-  const sections = ['schengen', 'europe-other', 'oceania', ,'asia','africa','northamerica','southamerica','caribbean','oceania-extended'];
+  const sections = ['europe-schengen', 'europe-other', 'africa', 'northamerica', 'southamerica', 'caribbean', 'oceania-extended'];
   sections.forEach(section => {
     const grid = document.getElementById(section + '-grid');
     const arrow = document.getElementById(section + '-arrow');
@@ -8332,7 +9137,87 @@ document.addEventListener('DOMContentLoaded', function() {
       arrow.style.transform = 'rotate(-180deg)';
     }
   });
-  
+
+  document.querySelectorAll('#destinations > section > button[onclick]').forEach(button => {
+    const section = button.getAttribute('onclick').match(/toggleCountrySection\('([^']+)'\)/)?.[1];
+    if (!section) return;
+    const grid = document.getElementById(section + '-grid');
+    button.setAttribute('aria-controls', section + '-grid');
+    button.setAttribute('aria-expanded', grid?.style.display !== 'none');
+  });
+
+  document.querySelectorAll('#destinations .country-card').forEach(card => {
+    const country = card.getAttribute('onclick')?.match(/openModal\('([^']+)'\)/)?.[1];
+    if (!country) return;
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', `Xem hồ sơ visa: ${card.querySelector('h2')?.textContent.trim() || country}`);
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openModal(country);
+      }
+    });
+  });
+
+  const searchForm = document.getElementById('destinationSearch');
+  const searchInput = document.getElementById('destinationQuery');
+  const searchStatus = document.getElementById('searchStatus');
+  const grids = Array.from(document.querySelectorAll('#destinations > section > [id$="-grid"]'));
+  grids.forEach(grid => {
+    grid.dataset.initialDisplay = grid.style.display || 'grid';
+  });
+
+  const normalizeSearchText = value => value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('vi')
+    .trim();
+
+  function filterDestinations() {
+    const query = normalizeSearchText(searchInput.value);
+    if (!query) {
+      document.querySelectorAll('#destinations .country-card').forEach(card => { card.hidden = false; });
+      grids.forEach(grid => {
+        grid.style.display = grid.dataset.initialDisplay;
+        const section = grid.closest('#destinations > section');
+        if (section) section.hidden = false;
+        const button = section?.querySelector(':scope > button');
+        button?.setAttribute('aria-expanded', grid.style.display !== 'none');
+      });
+      searchStatus.textContent = 'Tìm theo tên quốc gia hoặc loại visa.';
+      return;
+    }
+
+    let resultCount = 0;
+    grids.forEach(grid => {
+      const cards = Array.from(grid.querySelectorAll('.country-card'));
+      let sectionCount = 0;
+      cards.forEach(card => {
+        const matches = normalizeSearchText(card.textContent).includes(query);
+        card.hidden = !matches;
+        if (matches) sectionCount += 1;
+      });
+
+      grid.style.display = sectionCount ? 'grid' : 'none';
+      const section = grid.closest('#destinations > section');
+      if (section) section.hidden = sectionCount === 0;
+      const button = section?.querySelector(':scope > button');
+      button?.setAttribute('aria-expanded', sectionCount > 0);
+      resultCount += sectionCount;
+    });
+
+    searchStatus.textContent = resultCount
+      ? `${resultCount} điểm đến phù hợp. Chọn một mục để xem thông tin hiện có.`
+      : 'Chưa tìm thấy điểm đến phù hợp. Thử tên quốc gia hoặc khu vực khác.';
+  }
+
+  searchForm.addEventListener('submit', event => {
+    event.preventDefault();
+    filterDestinations();
+    document.getElementById('destinations').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  searchInput.addEventListener('input', filterDestinations);
 });
   </script>
 <!-- PWA Installer -->
