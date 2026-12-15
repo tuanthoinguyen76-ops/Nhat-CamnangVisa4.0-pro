@@ -1,67 +1,77 @@
-// PWA Installer - Handles installation prompts for all platforms
-(function() {
+// PWA Installer – xử lý cài đặt cho mọi nền tảng (Chrome/Edge/Android, iOS Safari, macOS…)
+(function () {
   'use strict';
 
-  let deferredPrompt = null;
-  const installButton = createInstallButton();
+  var deferredPrompt = null;
 
-  // Check if already installed
-  if (window.matchMedia('(display-mode: standalone)').matches || 
-      window.navigator.standalone === true) {
-    console.log('✅ PWA đã được cài đặt');
+  function isStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+           window.navigator.standalone === true;
+  }
+
+  // Đã cài đặt và đang chạy như app -> không cần làm gì thêm
+  if (isStandalone()) {
+    console.log('✅ PWA đang chạy ở chế độ ứng dụng');
     return;
   }
 
-  // Detect platform
-  const platform = detectPlatform();
-  console.log('📱 Platform detected:', platform);
+  var platform = detectPlatform();
+  var installButton = null;
 
-  // Register service worker
+  // ---------- Service Worker (đặt ở gốc repo: ../service-worker.js) ----------
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./service-worker.js')
-        .then((registration) => {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../service-worker.js')
+        .then(function (registration) {
           console.log('✅ Service Worker registered:', registration.scope);
-          
-          // Check for updates
-          registration.addEventListener('updatefound', () => {
-            const newWorker = registration.installing;
-            newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+          registration.addEventListener('updatefound', function () {
+            var worker = registration.installing;
+            if (!worker) return;
+            worker.addEventListener('statechange', function () {
+              if (worker.state === 'installed' && navigator.serviceWorker.controller) {
                 showUpdateNotification();
               }
             });
           });
         })
-        .catch((error) => {
+        .catch(function (error) {
           console.error('❌ Service Worker registration failed:', error);
         });
     });
   }
 
-  // Listen for beforeinstallprompt (Chrome, Edge, Samsung Internet)
-  window.addEventListener('beforeinstallprompt', (e) => {
-    console.log('📱 Install prompt ready');
+  // ---------- Sự kiện cài đặt ----------
+  window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
-    showInstallButton(platform);
+    showInstallButton();
   });
 
-  // Listen for successful installation
-  window.addEventListener('appinstalled', () => {
-    console.log('✅ PWA installed successfully');
+  window.addEventListener('appinstalled', function () {
     hideInstallButton();
     deferredPrompt = null;
     showSuccessMessage();
   });
 
+  // Trình duyệt không bắn beforeinstallprompt (iOS Safari, Firefox…) -> vẫn hiện nút hướng dẫn
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (!deferredPrompt && !isStandalone()) showInstallButton();
+    }, 2000);
+  });
 
-    `;
-    
+  // ---------- Nút cài đặt nổi (đặt bên TRÁI để không đè nút trợ lý AI bên phải) ----------
+  function createInstallButton() {
+    var button = document.createElement('button');
+    button.id = 'pwa-install-btn';
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Cài đặt ứng dụng');
+    button.innerHTML = '<span style="margin-right:.5rem">📲</span><span>Cài đặt ứng dụng</span>';
+
     Object.assign(button.style, {
       position: 'fixed',
-      right: '1rem',
-      bottom: '1rem',
+      left: '1rem',
+      bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))',
       padding: '0.75rem 1.25rem',
       background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
       color: 'white',
@@ -74,186 +84,128 @@
       zIndex: '9999',
       display: 'none',
       alignItems: 'center',
-      animation: 'pulse 2s infinite',
       fontFamily: 'Inter, system-ui, sans-serif'
     });
 
     button.addEventListener('click', handleInstallClick);
     document.body.appendChild(button);
-    
-    // Add animation
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes pulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.05); }
-      }
-      #pwa-install-btn:hover {
-        transform: scale(1.08);
-        box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
-      }
-    `;
+
+    var style = document.createElement('style');
+    style.textContent =
+      '#pwa-install-btn{transition:transform .2s ease,box-shadow .2s ease}' +
+      '#pwa-install-btn:hover{transform:scale(1.06);box-shadow:0 12px 32px rgba(102,126,234,.5)}' +
+      '@keyframes pwaFadeIn{from{opacity:0}to{opacity:1}}' +
+      '@keyframes pwaSlideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}';
     document.head.appendChild(style);
-    
     return button;
   }
 
-  // Show install button
-  function showInstallButton(platform) {
-    if (!installButton) return;
-    
+  function showInstallButton() {
+    if (!installButton) installButton = createInstallButton();
     installButton.style.display = 'flex';
-    
-    // Show after delay
-    setTimeout(() => {
-      if (!deferredPrompt && platform !== 'android' && platform !== 'desktop') {
-        showPlatformInstructions(platform);
-      }
-    }, 3000);
   }
 
-  // Hide install button
   function hideInstallButton() {
-    if (installButton) {
-      installButton.style.display = 'none';
-    }
+    if (installButton) installButton.style.display = 'none';
   }
 
-  // Handle install button click
-  async function handleInstallClick() {
-    const platform = detectPlatform();
-    
-    if (deferredPrompt) {
-      // Chrome, Edge, Samsung
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      console.log('👤 User choice:', outcome);
-      
-      if (outcome === 'accepted') {
-        hideInstallButton();
-      }
-      
-      deferredPrompt = null;
-    } else {
-      // iOS or other platforms - show instructions
-      showPlatformInstructions(platform);
+  function handleInstallClick() {
+    if (!deferredPrompt) {
+      showPlatformInstructions(detectPlatform());
+      return;
     }
+    var promptEvent = deferredPrompt;
+    deferredPrompt = null;
+    promptEvent.prompt();
+    promptEvent.userChoice.then(function (choice) {
+      if (choice.outcome === 'accepted') hideInstallButton();
+    });
   }
 
-  // Detect platform
+  // ---------- Nhận diện nền tảng ----------
   function detectPlatform() {
-    const ua = navigator.userAgent.toLowerCase();
-    
-    if (/iphone|ipad|ipod/.test(ua)) {
-      return 'ios';
-    } else if (/android/.test(ua)) {
-      return 'android';
-    } else if (/windows/.test(ua)) {
-      return 'windows';
-    } else if (/mac/.test(ua)) {
-      return 'macos';
-    } else {
-      return 'desktop';
-    }
+    var ua = navigator.userAgent.toLowerCase();
+    // iPadOS 13+ giả danh Mac
+    if (/iphone|ipad|ipod/.test(ua) || (/macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/android/.test(ua)) return 'android';
+    if (/windows/.test(ua)) return 'windows';
+    if (/mac/.test(ua)) return 'macos';
+    return 'desktop';
   }
 
-  // Show platform-specific instructions
-  function showPlatformInstructions(platform) {
-    const instructions = {
-      ios: `
-        <strong>📱 Cài đặt trên iOS (iPhone/iPad):</strong><br><br>
-        1. Nhấn nút <strong>Chia sẻ</strong> ⬆️ (ở dưới cùng)<br>
-        2. Cuộn xuống → chọn <strong>"Thêm vào Màn hình chính"</strong><br>
-        3. Nhấn <strong>"Thêm"</strong> → Hoàn tất!<br><br>
-        Icon sẽ xuất hiện trên màn hình chính giống app thật.
-      `,
-      android: `
-        <strong>📱 Cài đặt trên Android:</strong><br><br>
-        1. Mở <strong>Menu</strong> (⋮) góc trên bên phải<br>
-        2. Chọn <strong>"Thêm vào màn hình chính"</strong><br>
-        3. Hoặc <strong>"Cài đặt ứng dụng"</strong><br><br>
-        App sẽ cài như ứng dụng thật, không cần Google Play!
-      `,
-      windows: `
-        <strong>💻 Cài đặt trên Windows:</strong><br><br>
-        1. Nhấn biểu tượng <strong>⊕ Cài đặt</strong> trên thanh địa chỉ<br>
-        2. Hoặc Menu (⋮) → <strong>"Cài đặt Nhật-Visa..."</strong><br>
-        3. Nhấn <strong>"Cài đặt"</strong><br><br>
-        App sẽ mở như phần mềm desktop riêng!
-      `,
-      macos: `
-        <strong>💻 Cài đặt trên Mac:</strong><br><br>
-        <strong>Trên Chrome/Edge:</strong><br>
-        1. Nhấn biểu tượng <strong>⊕ Cài đặt</strong> trên thanh địa chỉ<br>
-        2. Hoặc Menu → <strong>"Cài đặt Nhật-Visa..."</strong><br><br>
-        <strong>Trên Safari:</strong><br>
-        File → Thêm vào Dock
-      `,
-      desktop: `
-        <strong>💻 Cài đặt trên máy tính:</strong><br><br>
-        1. Nhấn biểu tượng <strong>⊕ Cài đặt</strong> trên thanh địa chỉ<br>
-        2. Hoặc vào Menu trình duyệt → <strong>"Cài đặt"</strong><br>
-        3. App sẽ mở trong cửa sổ riêng!
-      `
+  // ---------- Hướng dẫn theo nền tảng ----------
+  function showPlatformInstructions(p) {
+    var instructions = {
+      ios:
+        '<strong>📱 Cài đặt trên iOS (iPhone/iPad):</strong><br><br>' +
+        '1. Mở trang này bằng <strong>Safari</strong><br>' +
+        '2. Nhấn nút <strong>Chia sẻ</strong> ⬆️ (ở dưới cùng)<br>' +
+        '3. Cuộn xuống → chọn <strong>"Thêm vào Màn hình chính"</strong><br>' +
+        '4. Nhấn <strong>"Thêm"</strong> → Hoàn tất!<br><br>' +
+        'Icon sẽ xuất hiện trên màn hình chính giống app thật.',
+      android:
+        '<strong>📱 Cài đặt trên Android:</strong><br><br>' +
+        '1. Mở <strong>Menu</strong> (⋮) góc trên bên phải<br>' +
+        '2. Chọn <strong>"Cài đặt ứng dụng"</strong> hoặc <strong>"Thêm vào màn hình chính"</strong><br><br>' +
+        'App sẽ cài như ứng dụng thật, không cần Google Play!',
+      windows:
+        '<strong>💻 Cài đặt trên Windows:</strong><br><br>' +
+        '1. Nhấn biểu tượng <strong>⊕ Cài đặt</strong> trên thanh địa chỉ<br>' +
+        '2. Hoặc Menu (⋮) → <strong>"Cài đặt Nhật-Visa..."</strong><br>' +
+        '3. Nhấn <strong>"Cài đặt"</strong>',
+      macos:
+        '<strong>💻 Cài đặt trên Mac:</strong><br><br>' +
+        '<strong>Chrome/Edge:</strong> nhấn biểu tượng <strong>⊕ Cài đặt</strong> trên thanh địa chỉ<br>' +
+        '<strong>Safari:</strong> File → <strong>Thêm vào Dock</strong>',
+      desktop:
+        '<strong>💻 Cài đặt trên máy tính:</strong><br><br>' +
+        '1. Nhấn biểu tượng <strong>⊕ Cài đặt</strong> trên thanh địa chỉ<br>' +
+        '2. Hoặc vào Menu trình duyệt → <strong>"Cài đặt"</strong>'
     };
-
-    showModal(instructions[platform] || instructions.desktop);
+    showModal(instructions[p] || instructions.desktop);
   }
 
-  // Show modal with instructions
   function showModal(content) {
-    const modal = document.createElement('div');
-    modal.innerHTML = `
-      <div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:10000;display:flex;align-items:center;justify-content:center;padding:1rem;animation:fadeIn 0.3s;">
-        <div style="background:white;border-radius:1rem;max-width:500px;width:100%;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.3);position:relative;animation:slideUp 0.3s;">
-          <button onclick="this.closest('div[style*=fixed]').remove()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#666;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;">×</button>
-          <div style="font-size:1.25rem;font-weight:700;margin-bottom:1.5rem;color:#4f46e5;">Hướng dẫn cài đặt</div>
-          <div style="line-height:1.8;color:#374151;">${content}</div>
-          <button onclick="this.closest('div[style*=fixed]').remove()" style="margin-top:1.5rem;width:100%;padding:0.75rem;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;border:none;border-radius:0.5rem;font-weight:600;cursor:pointer;">Đã hiểu</button>
-        </div>
-      </div>
-    `;
-    
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes fadeIn { from {opacity:0} to {opacity:1} }
-      @keyframes slideUp { from {transform:translateY(20px);opacity:0} to {transform:translateY(0);opacity:1} }
-    `;
-    document.head.appendChild(style);
-    
-    document.body.appendChild(modal);
+    var overlay = document.createElement('div');
+    overlay.style.cssText =
+      'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;display:flex;' +
+      'align-items:center;justify-content:center;padding:1rem;animation:pwaFadeIn .3s';
+    overlay.innerHTML =
+      '<div role="dialog" aria-modal="true" style="background:#fff;border-radius:1rem;max-width:500px;width:100%;' +
+      'padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;animation:pwaSlideUp .3s">' +
+      '<button type="button" data-close aria-label="Đóng" style="position:absolute;top:1rem;right:1rem;background:none;' +
+      'border:none;font-size:1.5rem;cursor:pointer;color:#666;width:32px;height:32px">×</button>' +
+      '<div style="font-size:1.25rem;font-weight:700;margin-bottom:1.5rem;color:#4f46e5">Hướng dẫn cài đặt</div>' +
+      '<div style="line-height:1.8;color:#374151">' + content + '</div>' +
+      '<button type="button" data-close style="margin-top:1.5rem;width:100%;padding:.75rem;' +
+      'background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border:none;border-radius:.5rem;' +
+      'font-weight:600;cursor:pointer">Đã hiểu</button></div>';
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay || e.target.hasAttribute('data-close')) overlay.remove();
+    });
+    document.body.appendChild(overlay);
   }
 
-  // Show success message
   function showSuccessMessage() {
-    const message = document.createElement('div');
-    message.innerHTML = `
-      <div style="position:fixed;top:2rem;right:2rem;background:#10b981;color:white;padding:1rem 1.5rem;border-radius:0.5rem;box-shadow:0 10px 30px rgba(0,0,0,0.2);z-index:10001;animation:slideIn 0.5s;">
-        ✅ Đã cài đặt thành công!
-      </div>
-    `;
-    document.body.appendChild(message);
-    
-    setTimeout(() => message.remove(), 3000);
+    var box = document.createElement('div');
+    box.textContent = '✅ Đã cài đặt thành công!';
+    box.style.cssText =
+      'position:fixed;top:2rem;right:2rem;background:#10b981;color:#fff;padding:1rem 1.5rem;' +
+      'border-radius:.5rem;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:10001';
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 3000);
   }
 
-  // Show update notification
   function showUpdateNotification() {
-    const notification = document.createElement('div');
-    notification.innerHTML = `
-      <div style="position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#4f46e5;color:white;padding:1rem 1.5rem;border-radius:0.5rem;box-shadow:0 10px 30px rgba(0,0,0,0.2);z-index:10001;display:flex;gap:1rem;align-items:center;">
-        <span>🔄 Có phiên bản mới!</span>
-        <button onclick="location.reload()" style="background:white;color:#4f46e5;border:none;padding:0.5rem 1rem;border-radius:0.25rem;font-weight:600;cursor:pointer;">Cập nhật</button>
-      </div>
-    `;
-    document.body.appendChild(notification);
+    var box = document.createElement('div');
+    box.style.cssText =
+      'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#4f46e5;color:#fff;' +
+      'padding:1rem 1.5rem;border-radius:.5rem;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:10001;' +
+      'display:flex;gap:1rem;align-items:center';
+    box.innerHTML = '<span>🔄 Có phiên bản mới!</span>' +
+      '<button type="button" style="background:#fff;color:#4f46e5;border:none;padding:.5rem 1rem;' +
+      'border-radius:.25rem;font-weight:600;cursor:pointer">Cập nhật</button>';
+    box.querySelector('button').addEventListener('click', function () { location.reload(); });
+    document.body.appendChild(box);
   }
-
-  // Show install button after delay if prompt not triggered
-  setTimeout(() => {
-    if (!deferredPrompt && !window.matchMedia('(display-mode: standalone)').matches) {
-      showInstallButton(platform);
-    }
-  }, 2000);
-
 })();
