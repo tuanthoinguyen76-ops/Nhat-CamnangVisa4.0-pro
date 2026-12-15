@@ -5,8 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Tứ Nhật - Visa · Cẩm nang hồ sơ Visa quốc tế V3.1</title>
   <meta name="description" content="Cẩm nang hồ sơ Visa quốc tế - Tra cứu thủ tục visa, hồ sơ và quy trình xin visa chi tiết cho từng quốc gia.">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192x192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nhật-Visa">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#4f46e5">
   <script src="https://cdn.tailwindcss.com"></script>
 <style>
@@ -857,7 +863,7 @@ h4.has-ic .ic-chip{width:30px;height:30px;padding:6px;border-radius:10px}
     </svg>
   </button>
   <div id="asia-list" class="ml-2 space-y-1 mt-1">
-    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('azerbaijan'); closeMenu();">🇦🇿 Azerbaijan - Georia</a>
+    <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('azerbaijan'); closeMenu();">🇦🇿 Azerbaijan - Georgia</a>
     <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('bhutan'); closeMenu();">🇧🇹 Bhutan</a>
     <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('brunei'); closeMenu();">🇧🇳 Brunei</a>
     <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 transition-colors" onclick="openModal('cambodia'); closeMenu();">🇰🇭 Campuchia</a>
@@ -1196,7 +1202,7 @@ h4.has-ic .ic-chip{width:30px;height:30px;padding:6px;border-radius:10px}
     </div>
     <div class="country-card" onclick="openModal('azerbaijan')">
       <div class="country-flag"> 🇦🇿</div>
-      <h2 class="text-2xl font-bold text-gray-800 mb-2"> Azerbaijan - Georia </h2>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2"> Azerbaijan - Georgia </h2>
       <p class="text-gray-600 mb-4">Hồ sơ visa du lịch, công tác, ...</p>
       <div class="flex gap-2 flex-wrap">
         <span class="badge">E-Visa</span>
@@ -9452,7 +9458,14 @@ const map={};for(const k in M)M[k].forEach(c=>map[c]=k);
 const bgs=['#ece4d3','#dfe8f4','#dcebdc','#f3e6d4','#f6e1dc','#e5e9f6'];
 const B=/\/github\/[^/]*$/.test(location.pathname)?'':'github/';
 const ST=new Set('vietnam southkorea japan thailand singapore china taiwan hongkong australia france uk italy usa canada brazil egypt india netherlands switzerland spain germany russia greece turkey indonesia philippines malaysia cambodia laos myanmar newzealand southafrica mexico argentina peru cuba belgium portugal sweden norway denmark finland austria czechia hungary poland ireland iceland morocco kenya saudiarabia uae qatar maldives srilanka nepal mongolia brunei timorleste fiji colombia chile madagascar croatia romania ukraine ecuador bolivia panama png jamaica pakistan iran jordan monaco luxembourg bulgaria albania ethiopia azerbaijan bhutan venezuela georgia northkorea dominicanrepublic'.split(' '));
-function art(id,i){if(ST.has(id))return `<img class="pc-art pc-st" src="${B}stickers/${id}.png" alt="" loading="lazy" decoding="async">`;const k=map[id]||(i%2?'mountain':'palm');return `<svg class="pc-art" viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${A[k]}${g(i%2?'#cfe5cc':'#bcd9c0')}</svg>`}
+function svgArt(id,i){const k=map[id]||(i%2?'mountain':'palm');return `<svg class="pc-art" viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${A[k]}${g(i%2?'#cfe5cc':'#bcd9c0')}</svg>`}
+function art(id,i){if(ST.has(id))return `<img class="pc-art pc-st" src="${B}stickers/${id}.png" data-id="${id}" data-i="${i}" alt="" loading="lazy" decoding="async">`;return svgArt(id,i)}
+/* Ảnh lỗi (mất mạng lần đầu, file thiếu…) -> tự thay bằng hình dự phòng, không để icon ảnh vỡ */
+document.addEventListener('error',function(e){const t=e.target;if(!t||t.tagName!=='IMG')return;
+ if(t.classList.contains('pc-st')){const w=document.createElement('div');w.innerHTML=svgArt(t.dataset.id,+t.dataset.i||0);t.replaceWith(w.firstChild)}
+ else if(t.classList.contains('mh-st')){const w=t.closest('.mh-wrap'),f=w&&w.querySelector('.mh-flag');if(w)w.replaceWith(document.createTextNode(f?f.textContent:''))}
+ else if(t.classList.contains('sec-st')){t.replaceWith(document.createTextNode(t.dataset.emoji||'🌍'))}
+},true);
 function build(){
  let n=0;document.querySelectorAll('.country-card:not(.pc)').forEach(c=>{
   const m=(c.getAttribute('onclick')||'').match(/openModal\('(\w+)'\)/);if(!m)return;
@@ -9464,7 +9477,7 @@ function build(){
   c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('keydown',e=>{if(e.key==='Enter')c.click()});n++});
 const SEC={asia:'asia','europe-schengen':'europe','europe-other':'europe',africa:'africa',northamerica:'americas',southamerica:'americas',caribbean:'trip','oceania-extended':'oceania'};
  document.querySelectorAll('section.mb-12>button[onclick*="toggleCountrySection"]').forEach(b=>{const m=b.getAttribute('onclick').match(/'([\w-]+)'/);const e=b.querySelector('.text-6xl');
-  if(m&&SEC[m[1]]&&e&&!e.querySelector('img')){e.innerHTML=`<img class="sec-st" src="${B}stickers/continents/${SEC[m[1]]}.png" alt="" decoding="async">`}});
+  if(m&&SEC[m[1]]&&e&&!e.querySelector('img')){e.innerHTML=`<img class="sec-st" src="${B}stickers/continents/${SEC[m[1]]}.png" data-emoji="${e.textContent.trim()}" alt="" decoding="async">`}});
  const h=document.querySelector('header#home');
  if(h&&!document.getElementById('pcSearch')){h.insertAdjacentHTML('beforeend','<div class="pc-search"><input id="pcSearch" type="search" placeholder="Tìm quốc gia hoặc loại visa…" autocomplete="off"></div>');
   h.insertAdjacentHTML('afterend','<p class="pc-empty" id="pcEmpty">Không tìm thấy kết quả phù hợp.</p>');
