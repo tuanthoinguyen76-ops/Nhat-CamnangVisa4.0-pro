@@ -10,13 +10,17 @@
     
     <title>⚙️ Cài đặt ứng dụng Visa</title>
     
-    <!-- PWA Manifest - Fixed path -->
-    <link rel="manifest" href="./github/manifest.json">
+    <!-- PWA Manifest (đặt ở gốc để scope phủ cả trang này và /github/) -->
+    <link rel="manifest" href="./manifest.json">
     
     <!-- Icons -->
     <link rel="icon" type="image/png" sizes="192x192" href="./github/icons/icon-192x192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="./github/icons/icon-512x512.png">
-    <link rel="apple-touch-icon" href="./github/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="./github/icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Nhật-Visa">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     
 <style>
     * {
@@ -137,6 +141,30 @@
       display: none;
     }
 
+    .install-btn:disabled {
+      opacity: .7;
+      cursor: wait;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .open-link {
+      color: #667eea;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .open-link:hover {
+      background: #eef0ff;
+    }
+
     .status-message {
       margin-top: 20px;
       padding: 15px;
@@ -212,10 +240,13 @@
       <div class="feature-item"><span class="feature-icon">⚡</span><span>Tải trang nhanh hơn</span></div>
     </div>
 
-    <button id="installBtn" class="install-btn hidden">
-      <span>📲</span>
-      <span>Cài đặt ứng dụng</span>
-    </button>
+    <div class="actions">
+      <button id="installBtn" class="install-btn" type="button">
+        <span>📲</span>
+        <span>Cài đặt ứng dụng</span>
+      </button>
+      <a class="open-link" id="openApp" href="./github/index.html">Hoặc mở ngay trên trình duyệt →</a>
+    </div>
 
     <div id="statusMessage" class="status-message"></div>
 
@@ -225,18 +256,28 @@
   </div>
 
   <script>
-    let deferredPrompt;
-    const installBtn = document.getElementById("installBtn");
-    const statusMessage = document.getElementById("statusMessage");
+    var deferredPrompt = null;
+    var installBtn = document.getElementById("installBtn");
+    var statusMessage = document.getElementById("statusMessage");
+    var BTN_HTML = "<span>📲</span><span>Cài đặt ứng dụng</span>";
 
-    function showStatus(message, type = "info") {
+    function isStandalone() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    // Đang chạy như app đã cài -> vào thẳng ứng dụng (iOS cũ có thể mở nhầm trang này)
+    if (isStandalone()) {
+      location.replace("./github/index.html");
+    }
+
+    function showStatus(message, type) {
       statusMessage.innerHTML = message;
-      statusMessage.className = `status-message ${type}`;
+      statusMessage.className = "status-message " + (type || "info");
     }
 
     function detectPlatform() {
-      const ua = navigator.userAgent.toLowerCase();
-      if (/iphone|ipad|ipod/.test(ua)) return "ios";
+      var ua = navigator.userAgent.toLowerCase();
+      if (/iphone|ipad|ipod/.test(ua) || (/macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
       if (/android/.test(ua)) return "android";
       if (/windows/.test(ua)) return "windows";
       if (/mac/.test(ua)) return "macos";
@@ -244,19 +285,19 @@
     }
 
     function showPlatformInstructions(platform) {
-      const instructions = {
+      var instructions = {
         ios: `
           <strong>📱 Cài đặt trên iPhone/iPad:</strong><br><br>
-          1. Nhấn nút <strong>Chia sẻ</strong> ⬆️ (ở thanh dưới)<br>
-          2. Chọn <strong>"Thêm vào Màn hình chính"</strong><br>
-          3. Nhấn <strong>"Thêm"</strong> để hoàn tất.<br><br>
+          1. Mở trang này bằng <strong>Safari</strong><br>
+          2. Nhấn nút <strong>Chia sẻ</strong> ⬆️ (ở thanh dưới)<br>
+          3. Chọn <strong>"Thêm vào Màn hình chính"</strong><br>
+          4. Nhấn <strong>"Thêm"</strong> để hoàn tất.<br><br>
           Icon sẽ xuất hiện trên màn hình chính.
         `,
         android: `
           <strong>📱 Cài đặt trên Android:</strong><br><br>
           1. Nhấn biểu tượng <strong>⋮</strong> (Menu) góc phải trên<br>
-          2. Chọn <strong>"Thêm vào màn hình chính"</strong><br>
-          3. Hoặc <strong>"Cài đặt ứng dụng"</strong><br><br>
+          2. Chọn <strong>"Cài đặt ứng dụng"</strong> hoặc <strong>"Thêm vào màn hình chính"</strong><br><br>
           Ứng dụng sẽ hoạt động như app thật!
         `,
         windows: `
@@ -281,67 +322,53 @@
           Ứng dụng sẽ mở trong cửa sổ riêng!
         `
       };
-      showStatus(instructions[platform] || "Hướng dẫn cài đặt không xác định.", "info");
+      showStatus(instructions[platform] || instructions.desktop, "info");
     }
 
-    // ✅ Nếu app đã cài đặt
-    if (window.matchMedia("(display-mode: standalone)").matches) {
-      installBtn.classList.add("hidden");
-      showStatus("✅ Ứng dụng đã được cài đặt!", "success");
-    }
-
-    // ✅ Sự kiện beforeinstallprompt
-    window.addEventListener("beforeinstallprompt", (e) => {
+    window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       deferredPrompt = e;
-      installBtn.classList.remove("hidden");
+      statusMessage.className = "status-message"; // ẩn hướng dẫn thủ công nếu đang hiện
     });
 
-    // ✅ Khi bấm nút Cài đặt
-    installBtn.addEventListener("click", async () => {
+    // Nút luôn hiển thị: có prompt thì cài trực tiếp, không có thì chỉ hướng dẫn thủ công
+    installBtn.addEventListener("click", async function () {
       if (!deferredPrompt) {
-        const platform = detectPlatform();
-        showPlatformInstructions(platform);
+        showPlatformInstructions(detectPlatform());
         return;
       }
 
+      var promptEvent = deferredPrompt;
+      deferredPrompt = null;
       installBtn.innerHTML = '<div class="loading"></div><span>Đang cài đặt...</span>';
       installBtn.disabled = true;
 
       try {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-
-        if (outcome === "accepted") {
-          showStatus("✅ Cài đặt thành công!", "success");
-          installBtn.classList.add("hidden");
+        promptEvent.prompt();
+        var choice = await promptEvent.userChoice;
+        if (choice.outcome === "accepted") {
+          showStatus("✅ Cài đặt thành công! Bạn có thể mở app từ màn hình chính / menu Start.", "success");
         } else {
-          showStatus("ℹ️ Bạn đã hủy cài đặt. Có thể thử lại bất cứ lúc nào!", "info");
-          installBtn.innerHTML = "<span>📲</span><span>Cài đặt ứng dụng</span>";
-          installBtn.disabled = false;
+          showStatus("ℹ️ Bạn đã hủy cài đặt. Tải lại trang để thử lại, hoặc bấm \"Mở ngay trên trình duyệt\".", "info");
         }
       } catch (error) {
         console.error("Lỗi khi cài đặt:", error);
         showStatus("❌ Có lỗi xảy ra khi cài đặt. Vui lòng thử lại!", "info");
-        installBtn.innerHTML = "<span>📲</span><span>Cài đặt ứng dụng</span>";
-        installBtn.disabled = false;
       }
-
-      deferredPrompt = null;
+      installBtn.innerHTML = BTN_HTML;
+      installBtn.disabled = false;
     });
 
-    // ✅ Khi app được cài đặt thành công
-    window.addEventListener("appinstalled", () => {
+    window.addEventListener("appinstalled", function () {
       showStatus("✅ Ứng dụng đã được cài đặt!", "success");
-      installBtn.classList.add("hidden");
       deferredPrompt = null;
     });
 
-    // ✅ Đăng ký Service Worker
+    // Service Worker nằm ở gốc repo: ./service-worker.js
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", async () => {
+      window.addEventListener("load", async function () {
         try {
-          const reg = await navigator.serviceWorker.register("sw.js");
+          var reg = await navigator.serviceWorker.register("./service-worker.js");
           console.log("Service Worker registered:", reg.scope);
         } catch (err) {
           console.error("Service Worker registration failed:", err);
@@ -349,12 +376,10 @@
       });
     }
 
-    // ✅ Hướng dẫn iOS fallback
-    window.addEventListener("load", () => {
-      const platform = detectPlatform();
-      if (platform === "ios" && !window.matchMedia("(display-mode: standalone)").matches) {
+    // iOS không có beforeinstallprompt -> hiện hướng dẫn ngay
+    window.addEventListener("load", function () {
+      if (detectPlatform() === "ios" && !isStandalone()) {
         showPlatformInstructions("ios");
-        installBtn.classList.add("hidden");
       }
     });
   </script>
