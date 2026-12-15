@@ -1,7 +1,7 @@
 // Nhật-Visa PWA Service Worker
 // Đặt ở GỐC repo để scope phủ cả trang cài đặt (/) lẫn ứng dụng (/github/).
 // Khi thêm/đổi sticker hoặc icon: tăng VERSION và cập nhật ASSETS bên dưới.
-const VERSION = 'v3.2.0';
+const VERSION = 'v4.0.1';
 const CORE_CACHE = `nhat-visa-core-${VERSION}`;
 const ASSET_CACHE = `nhat-visa-assets-${VERSION}`;
 const RUNTIME_CACHE = `nhat-visa-runtime-${VERSION}`;
