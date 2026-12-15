@@ -1,9 +1,9 @@
 {
   "name": "Nhật-Visa | Cẩm nang hồ sơ Visa quốc tế",
   "short_name": "Nhật-Visa",
-  "description": "Tra cứu chi tiết yêu cầu hồ sơ visa theo từng quốc gia - Pháp, Ý và nhiều nước khác",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Tra cứu chi tiết yêu cầu hồ sơ visa theo từng quốc gia",
+  "start_url": "index.html",
+  "scope": ".",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#4f46e5",
@@ -76,36 +76,8 @@
       "form_factor": "wide"
     }
   ],
-  "shortcuts": [
-    {
-      "name": "Visa Pháp",
-      "short_name": "Pháp",
-      "description": "Tra cứu hồ sơ visa Pháp",
-      "url": "./index.html#france",
-      "icons": [
-        {
-          "src": "icons/france-icon.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Visa Ý",
-      "short_name": "Ý",
-      "description": "Tra cứu hồ sơ visa Ý",
-      "url": "./index.html#italy",
-      "icons": [
-        {
-          "src": "icons/italy-icon.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
-    }
-  ],
   "share_target": {
-    "action": "/share",
+    "action": "./share",
     "method": "GET",
     "params": {
       "title": "title",
@@ -113,4 +85,11 @@
       "url": "url"
     }
   }
+
 }
+
+
+
+
+
+
