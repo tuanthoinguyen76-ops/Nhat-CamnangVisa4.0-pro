@@ -153,18 +153,6 @@
       gap: 14px;
     }
 
-    .open-link {
-      color: #667eea;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-    }
-
-    .open-link:hover {
-      background: #eef0ff;
-    }
-
     .status-message {
       margin-top: 20px;
       padding: 15px;
@@ -245,13 +233,12 @@
         <span>📲</span>
         <span>Cài đặt ứng dụng</span>
       </button>
-      <a class="open-link" id="openApp" href="./github/index.html">Hoặc mở ngay trên trình duyệt →</a>
     </div>
 
     <div id="statusMessage" class="status-message"></div>
 
     <div class="footer">
-      <p>Phiên bản 4.0 | © Cẩm nang Visa</p>
+      <p>Phiên bản 3.1 | © Cẩm nang Visa</p>
     </div>
   </div>
 
@@ -349,7 +336,7 @@
         if (choice.outcome === "accepted") {
           showStatus("✅ Cài đặt thành công! Bạn có thể mở app từ màn hình chính / menu Start.", "success");
         } else {
-          showStatus("ℹ️ Bạn đã hủy cài đặt. Tải lại trang để thử lại, hoặc bấm \"Mở ngay trên trình duyệt\".", "info");
+          showStatus("ℹ️ Bạn đã hủy cài đặt. Tải lại trang để thử lại.", "info");
         }
       } catch (error) {
         console.error("Lỗi khi cài đặt:", error);
