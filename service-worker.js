@@ -17,6 +17,7 @@ const CORE = [
 
 // Ảnh: tải nền, lỗi 1 file không làm hỏng cả quá trình cài đặt
 const ASSETS = [
+  "./github/bandoy.jpg",
   "./github/icons/apple-touch-icon.png",
   "./github/icons/icon-128x128.png",
   "./github/icons/icon-144x144.png",
