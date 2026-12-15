@@ -1,14 +1,14 @@
 // Nhật-Visa PWA Service Worker
-const CACHE_NAME = 'nhat-visa-v1.0.1'; // Tăng version
+const CACHE_NAME = 'nhat-visa-v1.3.0';
 const RUNTIME_CACHE = 'nhat-visa-runtime';
 
+// FIXED: Removed ./github/ prefix - service worker runs from /github/ already
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
   './icons/icon-192x192.png',
   './icons/icon-512x512.png'
-  // BỎ CDN Tailwind vì nó không cache được
 ];
 
 // Install event - cache essential files
@@ -80,7 +80,7 @@ self.addEventListener('fetch', (event) => {
           .catch((error) => {
             console.log('[SW] Fetch failed, serving offline page:', error);
             
-            // Return offline page for navigation requests
+            // FIXED: Return offline page for navigation requests
             if (event.request.mode === 'navigate') {
               return caches.match('./index.html');
             }
@@ -164,5 +164,4 @@ self.addEventListener('message', (event) => {
       })
     );
   }
-
 });
