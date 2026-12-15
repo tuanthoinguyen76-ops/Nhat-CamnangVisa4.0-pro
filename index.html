@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Tứ Nhật - Visa · Cẩm nang hồ sơ Visa quốc tế V2.5</title>
+  <title>Tứ Nhật - Visa · Cẩm nang hồ sơ Visa quốc tế V4.0</title>
   <meta name="description" content="Cẩm nang hồ sơ Visa quốc tế - Tra cứu thủ tục visa, hồ sơ và quy trình xin visa chi tiết cho từng quốc gia.">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./favicon.ico" sizes="any">
@@ -389,9 +389,360 @@
       background: #667eea;
       border-radius: 4px;
     }
+
+/* AI Assistant Styles */
+.ai-assistant-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 1001;
+  transition: all 0.3s ease;
+}
+
+.ai-assistant-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 32px rgba(102, 126, 234, 0.6);
+}
+
+.ai-assistant-toggle svg {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.ai-notification {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ef4444;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+.ai-chat-panel {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 400px;
+  max-width: calc(100vw - 2rem);
+  height: 600px;
+  max-height: calc(100vh - 4rem);
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  display: none;
+  flex-direction: column;
+  z-index: 1002;
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+}
+
+.ai-chat-panel.active {
+  display: flex;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ai-chat-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+}
+
+.ai-avatar {
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-close {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.ai-close:hover {
+  background: rgba(255,255,255,0.3);
+  transform: rotate(90deg);
+}
+
+.ai-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  background: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ai-message {
+  display: flex;
+  gap: 0.75rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.ai-message-bot {
+  align-self: flex-start;
+}
+
+.ai-message-user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.ai-message-content {
+  background: white;
+  padding: 1rem;
+  border-radius: 1rem;
+  max-width: 80%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.ai-message-user .ai-message-content {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.ai-chat-input {
+  padding: 1rem;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ai-chat-input input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.ai-chat-input input:focus {
+  border-color: #667eea;
+}
+
+.ai-voice-btn, .ai-send-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.ai-voice-btn:hover, .ai-send-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.ai-voice-btn.recording {
+  background: #ef4444;
+  animation: recordPulse 1s ease-in-out infinite;
+}
+
+@keyframes recordPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.ai-suggestions {
+  padding: 0.75rem 1rem;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.ai-suggestions button {
+  padding: 0.5rem 1rem;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ai-suggestions button:hover {
+  background: #e5e7eb;
+  transform: translateY(-2px);
+}
+
+.ai-typing {
+  display: flex;
+  gap: 4px;
+  padding: 1rem;
+}
+
+.ai-typing span {
+  width: 8px;
+  height: 8px;
+  background: #667eea;
+  border-radius: 50%;
+  animation: typing 1.4s ease-in-out infinite;
+}
+
+.ai-typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.ai-typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-10px); }
+}
+
+@media (max-width: 768px) {
+  .ai-assistant-toggle {
+    bottom: 1rem;
+    right: 1rem;
+    width: 56px;
+    height: 56px;
+  }
+  
+  .ai-chat-panel {
+    bottom: 1rem;
+    right: 1rem;
+    width: calc(100vw - 2rem);
+    height: calc(100vh - 2rem);
+  }
+}
 </style>
+<style>
+/* ===== THEME POSTCARD (pastel · serif · tranh địa danh) ===== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Be+Vietnam+Pro:wght@400;500;600&display=swap');
+:root{--ink:#1f5560;--ink2:#3d7480;--paper:#f3efe6;--line:#e3dccb;--muted:#6f7b7d}
+body{font-family:'Be Vietnam Pro',Inter,system-ui,sans-serif!important;background:var(--paper)!important;color:#2c3b3e}
+h1,h2,.serif{font-family:'DM Serif Display',Georgia,'Times New Roman',serif}
+header#home h1{background:none!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important;font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+header#home p{color:var(--muted)!important}
+header#home::after{content:"";display:block;width:64px;height:3px;border-radius:3px;background:#e8b04a;margin:1.5rem auto 0}
+/* nút khu vực */
+section.mb-12>button>div{background:var(--ink)!important;border-radius:1.25rem!important;box-shadow:none!important;padding:1rem 1.5rem!important}
+section.mb-12>button>div h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.75rem!important}
+section.mb-12>button>div p{color:#cfe3e6!important}
+section.mb-12>button>div .text-6xl{font-size:2.25rem!important}
+section.mb-12[data-rc]>button>div{background:var(--rc)!important}
+/* lưới thẻ */
+[id$="-grid"]{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))!important;gap:1rem!important}
+.country-card.pc{position:relative;display:flex;flex-direction:column;min-height:270px;padding:1rem 1rem 0!important;border-radius:1.1rem!important;border:1px solid rgba(31,85,96,.08)!important;box-shadow:none!important;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;background:var(--bg)}
+.country-card.pc::before{display:none!important}
+.country-card.pc:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(31,85,96,.14)!important}
+.pc-name{font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;line-height:1.15;color:var(--ink);margin:0}
+.pc-tag{font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;font-weight:500}
+.pc-art{margin-top:auto;width:100%;height:132px;display:block}
+.pc-meta{position:absolute;left:.7rem;right:.7rem;bottom:.6rem;display:flex;gap:.3rem;flex-wrap:wrap;opacity:0;transform:translateY(6px);transition:.2s}
+.country-card.pc:hover .pc-meta{opacity:1;transform:none}
+.pc-meta span{background:rgba(255,255,255,.92);color:var(--ink);font-size:.68rem;padding:.2rem .55rem;border-radius:99px;font-weight:500}
+.pc-st{object-fit:contain;object-position:center bottom;padding:.4rem 0 .6rem;filter:drop-shadow(0 3px 4px rgba(31,85,96,.18));transition:transform .25s}
+.country-card.pc:hover .pc-st{transform:scale(1.06) rotate(-1.5deg)}
+.pc-art.pc-st{height:140px}
+.sec-st{height:96px;width:auto;margin:-22px 0 -22px -6px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.28));transition:transform .25s}
+section.mb-12>button:hover .sec-st{transform:scale(1.07) rotate(-2deg)}
+section.mb-12>button>div .text-6xl{display:flex;align-items:center;min-width:104px}
+@media(max-width:640px){.sec-st{height:72px;margin:-14px 0}section.mb-12>button>div .text-6xl{min-width:80px}}
+.pc-flag{position:absolute;top:.7rem;right:.8rem;font-size:1.05rem;opacity:.9}
+@media(hover:none){.pc-meta{opacity:1;transform:none}.pc-art{height:112px}}
+/* thanh tìm kiếm / sidebar / modal */
+.sidebar{background:#fbf8f1!important;border-right:1px solid var(--line)}
+.sidebar a:hover,.sidebar button:hover{background:#e8efe9!important}
+.sidebar .bg-indigo-600{background:var(--ink)!important;font-family:'DM Serif Display',serif}
+.menu-toggle{border:1px solid var(--line)!important;color:var(--ink)}
+.modal-content{--rc:#1f5560;background:color-mix(in srgb,var(--rc) 6%,#fbf8f1)!important;border:1px solid color-mix(in srgb,var(--rc) 25%,transparent)}
+.modal-header{background:linear-gradient(135deg,var(--rc),color-mix(in srgb,var(--rc) 72%,#000))!important;padding:1.4rem 2rem!important}
+.modal-header h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:.005em}
+.modal-header p{color:rgba(255,255,255,.82)!important}
+.modal-header .text-6xl{display:flex;line-height:1}
+.mh-wrap{position:relative;display:block}
+.mh-st{height:96px;width:auto;margin:-6px 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.mh-flag{position:absolute;right:-8px;bottom:-2px;font-size:1.35rem;background:#fff;border-radius:99px;padding:.1rem .3rem;line-height:1.2;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+@media(max-width:640px){.mh-st{height:68px}.modal-header{padding:1.1rem 1rem!important}.modal-header h2{font-size:1.35rem!important}}
+.modal-content .bg-indigo-600{background:var(--rc)!important}
+.modal-content .bg-indigo-600:hover{filter:brightness(.92)}
+.modal-content [class*="text-indigo-7"],.modal-content [class*="text-indigo-8"],.modal-content [class*="text-purple-8"]{color:var(--rc)!important}
+.modal-content .section-title{color:var(--rc)!important;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.45rem}
+.modal-content .info-box{background:color-mix(in srgb,var(--rc) 9%,#fff)!important;border-left:4px solid var(--rc)!important;border-radius:.75rem!important}
+.modal-content .warning-box{border-radius:.75rem!important}
+/* icon duotone */
+.ic{--ic:var(--rc);color:var(--ic);display:inline-flex;vertical-align:-.2em;flex:none}
+.ic svg{width:100%;height:100%;display:block}
+.ic .f{fill-opacity:.22}.ic .l{fill:none}
+.ic-in{width:1.15em;height:1.15em;margin-right:.4em}
+.ic-chip{width:38px;height:38px;padding:8px;margin-right:.7rem;border-radius:12px;background:color-mix(in srgb,var(--ic) 13%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic) 22%,transparent);vertical-align:middle}
+.has-ic{display:flex;align-items:center}
+h4.has-ic .ic-chip{width:30px;height:30px;padding:6px;border-radius:10px}
+.card{border:1px solid var(--line);box-shadow:0 2px 10px rgba(31,85,96,.05)!important;border-radius:.9rem!important}
+.ai-assistant-toggle,.ai-chat-header,.ai-voice-btn,.ai-send-btn{background:var(--ink)!important}
+.pc-search{max-width:520px;margin:1.5rem auto 0;position:relative}
+.pc-search input{width:100%;padding:.8rem 1.1rem .8rem 2.6rem;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:.95rem;outline:none;color:#2c3b3e}
+.pc-search input:focus{border-color:var(--ink2);box-shadow:0 0 0 3px rgba(61,116,128,.15)}
+.pc-search::before{content:"🔍";position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:.9rem}
+.pc-empty{text-align:center;color:var(--muted);padding:1rem;display:none}
 
-
+</style>
 </head>
 <body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
   
@@ -402,6 +753,88 @@
       <line x1="3" y1="18" x2="21" y2="18"></line>
     </svg>
   </button>
+<!-- AI Assistant Button -->
+<button class="ai-assistant-toggle" id="aiToggle" aria-label="Trợ lý AI">
+  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </svg>
+  <span class="ai-notification" id="aiNotification" style="display:none;">1</span>
+</button>
+
+<!-- AI Chat Panel -->
+<div class="ai-chat-panel" id="aiChatPanel">
+  <div class="ai-chat-header">
+    <div class="flex items-center gap-3">
+      <div class="ai-avatar">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="font-bold text-white">Trợ lý Visa AI</h3>
+        <p class="text-xs text-blue-100">Hỏi tôi về hồ sơ visa</p>
+      </div>
+    </div>
+    <button class="ai-close" onclick="toggleAIChat()">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+  
+  <div class="ai-chat-messages" id="aiMessages">
+    <div class="ai-message ai-message-bot">
+      <div class="ai-message-content">
+        <p>👋 Xin chào! Tôi là trợ lý AI. Tôi có thể giúp bạn:</p>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li>🔍 Tìm kiếm thông tin hồ sơ visa</li>
+          <li>📋 Hướng dẫn chuẩn bị giấy tờ</li>
+          <li>💬 Trả lời câu hỏi về visa</li>
+          <li>🎤 Nhận diện giọng nói</li>
+        </ul>
+        <p class="mt-2">Hãy hỏi tôi bất cứ điều gì!</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="ai-chat-input">
+    <button class="ai-voice-btn" id="voiceBtn" onclick="toggleVoiceRecognition()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+      </svg>
+    </button>
+    <input 
+      type="text" 
+      id="aiInput" 
+      placeholder="Nhập câu hỏi hoặc nhấn mic..." 
+      onkeypress="handleAIInput(event)"
+    />
+    <button class="ai-send-btn" onclick="sendAIMessage()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+      </svg>
+    </button>
+  </div>
+  
+<div class="ai-suggestions">
+  <button onclick="sendQuickQuestion('Hồ sơ tài chính visa Pháp')">
+    💰 Hồ sơ tài chính
+  </button>
+  <button onclick="sendQuickQuestion('Thời gian xét duyệt visa Nhật')">
+    ⏱️ Thời gian xét duyệt
+  </button>
+  <button onclick="sendQuickQuestion('Visa Úc cần gì?')">
+    📋 Giấy tờ cần thiết
+  </button>
+  <button onclick="sendQuickQuestion('Visa Canada')">
+    🇨🇦 Visa Canada
+  </button>
+</div>
+</div>
+
 
   <div class="overlay" id="overlay"></div>
 <aside class="sidebar" id="sidebar">
@@ -570,8 +1003,8 @@
   </div>
 </div>
  
-    <div class="border-t mt-4 pt-4 text-xs text-gray-500">@Nhật - Phiên bản V2.5
-    </div>
+    <div class="border-t mt-4 pt-4 text-xs text-gray-500">@Nhật - Phiên bản V4.0</div>
+    <div class="border-t mt-4 pt-4 text-xs text-gray-500">Liên hệ: 0366.432.416</div>
   </nav>
 </aside>
 
@@ -1330,11 +1763,9 @@
       </div>
   </div>
 </section>
-
 </div>
-
-      </div>
-    </div>
+</div>
+</div>
 
 
 <!-- THÂN CHÍNH -->
@@ -1350,7 +1781,7 @@
         <div class="flex items-center gap-4">
           <span class="text-6xl">🇫🇷</span>
           <div>
-            <h2 class="text-3xl font-bold">Visa Pháp</h2>
+            <h2 class="text-3xl font-bold">Visa Pháp - Malta</h2>
             <p class="text-blue-100 mt-2">Hướng dẫn chi tiết hồ sơ visa Pháp (Schengen)</p>
           </div>
         </div>
@@ -1399,7 +1830,7 @@
             <h4 class="font-bold text-lg mb-3">📸 Yêu cầu hình chụp</h4>
             <div class="bg-gray-50 p-4 rounded-lg">
               <ul class="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                <li>Nền trắng, đúng chuẩn chung Châu Âu, không trùng với bất kỳ hình nào trên hộ chiếu</li>
+                <li>Nền trắng, đúng chuẩn chung Châu Âu (3,5 x 4,5cm), không trùng với bất kỳ hình nào trên hộ chiếu</li>
                 <li>Khuôn mặt ở chính giữa chiếm 80% diện tích của hình</li>
                 <li>Chụp từ xương vai trở lên, không cười thấy răng</li>
                 <li>Vén tóc mái để lộ phần chân mày và trán, vén tóc 2 bên tai để lộ tai</li>
@@ -1439,7 +1870,7 @@
               <ul class="list-disc ml-5 text-sm space-y-2 text-gray-700">
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình</li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
                 <li>Khai sinh (nếu cần)</li>
               </ul>
@@ -1453,7 +1884,7 @@
                 <li>Nếu kết hôn ở nước ngoài: bản dịch công chứng + hợp pháp hóa nếu cần</li>
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình</li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
                 <li>Hồ sơ tài chính hai vợ chồng nếu đi cùng hoặc bảo lãnh lẫn nhau</li>
               </ul>
@@ -1467,7 +1898,7 @@
                 <li>Khai sinh con (nếu có)</li>
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình</li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
                 <li>Thư giải trình (Cover Letter) nêu lý do và ràng buộc tại VN (nếu cần)</li>
               </ul>
@@ -1481,7 +1912,7 @@
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
                 <li>Khai sinh con (nếu có)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình</li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
               </ul>
               <p class="text-sm text-gray-600 mt-2">💡 Trường hợp có người bảo lãnh (chồng, con), cần thêm giấy tờ chứng minh</p>
@@ -1621,7 +2052,6 @@
           <h4 class="font-bold text-indigo-700 mb-3">Chủ doanh nghiệp</h4>
           <ul class="list-disc ml-5 text-sm space-y-2 text-gray-700">
             <li>Giấy phép kinh doanh</li>
-            <li>Giấy phép kinh doanh</li>
             <li>Biên lai thuế 3 tháng hoặc quý gần nhất</li>
             <li>Báo cáo thuế 3 tháng, hợp đồng mua bán, ảnh cơ sở (nếu có) - trường hợp không phải đóng thuế hoặc khấu trừ thuế</li>
           </ul>
@@ -1692,6 +2122,10 @@
             <li>Lịch trình hội nghị có logo con dấu đi kèm</li>
             <li>Giấy cử đi công tác của tổ chức/công ty người đi</li>
             <li>Chứng minh mối quan hệ hợp tác giữa hai bên (hợp đồng,xác nhận, email,...)</li>
+            <li>Vé máy bay khứ hồi / booking</li>
+            <li>Xác nhận đặt phòng khách sạn</li>
+            <li>Lịch trình chi tiết</li>
+            <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
           </ul>
         </div>
         
@@ -1701,6 +2135,10 @@
             <li>Thư mời/ quyết định thưởng của công ty, danh sách đoàn có dấu</li>
             <li>Xác nhận công ty chi trả chi phí (nếu có)</li>
             <li>Bộ hồ sơ tài chính của công ty chi trả</li>
+            <li>Vé máy bay khứ hồi / booking</li>
+            <li>Xác nhận đặt phòng khách sạn</li>
+            <li>Lịch trình chi tiết</li>
+            <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
           </ul>
         </div>
         
@@ -1708,6 +2146,10 @@
           <h4 class="font-bold text-indigo-700 mb-3">Thăm thân</h4>
           <ul class="list-disc ml-5 text-sm space-y-2 text-gray-700">
             <li>Thư mời của người thân, bản sao hộ chiếu/giấy tờ cư trú người mời, giấy tờ chứng minh quan hệ</li>
+            <li>Vé máy bay khứ hồi / booking</li>
+            <li>Xác nhận đặt phòng khách sạn</li>
+            <li>Lịch trình chi tiết</li>
+            <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
           </ul>
         </div>
       </div>
@@ -1990,7 +2432,7 @@
         <h4 class="font-bold text-lg mb-3">📸 Yêu cầu hình chụp</h4>
         <div class="bg-gray-50 p-4 rounded-lg">
           <ul class="list-disc ml-5 text-sm text-gray-700 space-y-1">
-            <li>Nền trắng, đúng chuẩn chung Châu Âu, không trùng với bất kỳ hình nào trên hộ chiếu</li>
+            <li>Nền trắng, đúng chuẩn chung Châu Âu (3,5 x4,5 cm), không trùng với bất kỳ hình nào trên hộ chiếu</li>
             <li>Khuôn mặt ở chính giữa chiếm 80% diện tích của hình</li>
             <li>Chụp từ xương vai trở lên, không cười thấy răng</li>
             <li>Vén tóc mái để lộ phần chân mày và trán, vén tóc 2 bên tai để lộ tai</li>
@@ -2031,7 +2473,7 @@
           <ul class="list-disc ml-5 text-sm space-y-2 text-gray-700">
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình</li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
                 <li>Khai sinh (nếu cần)</li>
           </ul>
@@ -2045,7 +2487,7 @@
                 <li>Nếu kết hôn ở nước ngoài: bản dịch công chứng + hợp pháp hóa nếu cần</li>
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình </li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
                 <li>Hồ sơ tài chính hai vợ chồng nếu đi cùng hoặc bảo lãnh lẫn nhau</li>
               </ul>
@@ -2059,7 +2501,7 @@
                 <li>Khai sinh con (nếu có)</li>
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình </li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
                 <li>Thư giải trình (Cover Letter) nêu lý do và ràng buộc tại VN (nếu cần)</li>
               </ul>
@@ -2073,7 +2515,7 @@
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
                 <li>Khai sinh con (nếu có)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình </li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
         </ul>
         </div>
@@ -2214,7 +2656,6 @@
           <h4 class="font-bold text-indigo-700 mb-3">Chủ doanh nghiệp</h4>
           <ul class="list-disc ml-5 text-sm space-y-2 text-gray-700">
             <li>Giấy phép kinh doanh</li>
-            <li>Giấy phép kinh doanh</li>
             <li>Biên lai thuế 3 tháng hoặc quý gần nhất</li>
             <li>Báo cáo thuế 3 tháng, hợp đồng mua bán, ảnh cơ sở (nếu có) - trường hợp không phải đóng thuế hoặc khấu trừ thuế</li>
           </ul>
@@ -2285,6 +2726,10 @@
             <li>Lịch trình hội nghị có logo con dấu đi kèm</li>
             <li>Giấy cử đi công tác của tổ chức/công ty người đi</li>
             <li>Chứng minh mối quan hệ hợp tác giữa hai bên (hợp đồng,xác nhận, email,...)</li>
+            <li>Vé máy bay khứ hồi / booking</li>
+            <li>Xác nhận đặt phòng khách sạn</li>
+            <li>Lịch trình chi tiết</li>
+            <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
           </ul>
         </div>
         
@@ -2294,6 +2739,10 @@
             <li>Thư mời/ quyết định thưởng của công ty, danh sách đoàn có dấu</li>
             <li>Xác nhận công ty chi trả chi phí (nếu có)</li>
             <li>Bộ hồ sơ tài chính của công ty chi trả</li>
+            <li>Vé máy bay khứ hồi / booking</li>
+            <li>Xác nhận đặt phòng khách sạn</li>
+            <li>Lịch trình chi tiết</li>
+            <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
           </ul>
         </div>
         
@@ -2301,6 +2750,10 @@
           <h4 class="font-bold text-indigo-700 mb-3">Thăm thân</h4>
           <ul class="list-disc ml-5 text-sm space-y-2 text-gray-700">
             <li>Thư mời của người thân, bản sao hộ chiếu/giấy tờ cư trú người mời, giấy tờ chứng minh quan hệ</li>
+            <li>Vé máy bay khứ hồi / booking</li>
+            <li>Xác nhận đặt phòng khách sạn</li>
+            <li>Lịch trình chi tiết</li>
+            <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
           </ul>
         </div>
       </div>
@@ -2699,7 +3152,7 @@
         <h4 class="font-bold text-lg mb-3">📸 Yêu cầu hình chụp</h4>
         <div class="bg-gray-50 p-4 rounded-lg">
           <ul class="list-disc ml-5 text-sm text-gray-700 space-y-1">
-            <li>Nền trắng, đúng chuẩn chung Châu Âu, không trùng với bất kỳ hình nào trên hộ chiếu</li>
+            <li>Nền trắng, đúng chuẩn chung Châu Âu (3,5 x 4,5 cm), không trùng với bất kỳ hình nào trên hộ chiếu</li>
             <li>Khuôn mặt ở chính giữa chiếm 80% diện tích của hình</li>
             <li>Chụp từ xương vai trở lên, không cười thấy răng</li>
             <li>Vén tóc mái để lộ phần chân mày và trán, vén tóc 2 bên tai để lộ tai</li>
@@ -2739,7 +3192,7 @@
               <ul class="list-disc ml-5 text-sm space-y-2 text-gray-700">
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình</li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
                 <li>Khai sinh (nếu cần)</li>
               </ul>
@@ -2753,7 +3206,7 @@
                 <li>Nếu kết hôn ở nước ngoài: bản dịch công chứng + hợp pháp hóa nếu cần</li>
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình</li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
                 <li>Hồ sơ tài chính hai vợ chồng nếu đi cùng hoặc bảo lãnh lẫn nhau</li>
               </ul>
@@ -2767,7 +3220,7 @@
                 <li>Khai sinh con (nếu có)</li>
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình</li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
                 <li>Thư giải trình (Cover Letter) nêu lý do và ràng buộc tại VN (nếu cần)</li>
               </ul>
@@ -2781,7 +3234,7 @@
                 <li>CCCD / CMND</li>
                 <li>Giấy xác nhận cư trú (CT07/CT08)</li>
                 <li>Khai sinh con (nếu có)</li>
-                <li>02 tấm hình 2,5 x 3,5</li>
+                <li>02 tấm hình</li>
                 <li>Hộ chiếu còn hạn ≥6 tháng</li>
               </ul>
               <p class="text-sm text-gray-600 mt-2">💡 Trường hợp có người bảo lãnh (chồng, con), cần thêm giấy tờ chứng minh</p>
@@ -2921,7 +3374,6 @@
           <h4 class="font-bold text-indigo-700 mb-3">Chủ doanh nghiệp</h4>
           <ul class="list-disc ml-5 text-sm space-y-2 text-gray-700">
             <li>Giấy phép kinh doanh</li>
-            <li>Giấy phép kinh doanh</li>
             <li>Biên lai thuế 3 tháng hoặc quý gần nhất</li>
             <li>Báo cáo thuế 3 tháng, hợp đồng mua bán, ảnh cơ sở (nếu có) - trường hợp không phải đóng thuế hoặc khấu trừ thuế</li>
           </ul>
@@ -2992,6 +3444,10 @@
             <li>Lịch trình hội nghị có logo con dấu đi kèm</li>
             <li>Giấy cử đi công tác của tổ chức/công ty người đi</li>
             <li>Chứng minh mối quan hệ hợp tác giữa hai bên (hợp đồng,xác nhận, email,...)</li>
+            <li>Vé máy bay khứ hồi / booking</li>
+            <li>Xác nhận đặt phòng khách sạn</li>
+            <li>Lịch trình chi tiết</li>
+            <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
           </ul>
         </div>
         
@@ -3001,6 +3457,10 @@
             <li>Thư mời/ quyết định thưởng của công ty, danh sách đoàn có dấu</li>
             <li>Xác nhận công ty chi trả chi phí (nếu có)</li>
             <li>Bộ hồ sơ tài chính của công ty chi trả</li>
+            <li>Vé máy bay khứ hồi / booking</li>
+            <li>Xác nhận đặt phòng khách sạn</li>
+            <li>Lịch trình chi tiết</li>
+            <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
           </ul>
         </div>
         
@@ -3008,6 +3468,10 @@
           <h4 class="font-bold text-indigo-700 mb-3">Thăm thân</h4>
           <ul class="list-disc ml-5 text-sm space-y-2 text-gray-700">
             <li>Thư mời của người thân, bản sao hộ chiếu/giấy tờ cư trú người mời, giấy tờ chứng minh quan hệ</li>
+            <li>Vé máy bay khứ hồi / booking</li>
+            <li>Xác nhận đặt phòng khách sạn</li>
+            <li>Lịch trình chi tiết</li>
+            <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
           </ul>
         </div>
       </div>
@@ -3285,7 +3749,7 @@
             <h4 class="font-bold text-lg mb-3">📸 Yêu cầu hình chụp</h4>
             <div class="bg-gray-50 p-4 rounded-lg">
               <ul class="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                <li>Nền trắng, đúng chuẩn chung Châu Âu, không trùng với bất kỳ hình nào trên hộ chiếu</li>
+                <li>Nền trắng, đúng chuẩn chung Châu Âu (3,5 x 4,5 cm), không trùng với bất kỳ hình nào trên hộ chiếu</li>
                 <li>Khuôn mặt ở chính giữa chiếm 80% diện tích của hình</li>
                 <li>Chụp từ xương vai trở lên, không cười thấy răng</li>
                 <li>Vén tóc mái để lộ phần chân mày và trán, vén tóc 2 bên tai để lộ tai</li>
@@ -3585,6 +4049,10 @@
                 <li>Lịch trình hội nghị có logo con dấu đi kèm</li>
                 <li>Giấy cử đi công tác của tổ chức/công ty người đi</li>
                 <li>Chứng minh mối quan hệ hợp tác giữa hai bên (hợp đồng, xác nhận, email,...)</li>
+                <li>Vé máy bay khứ hồi / booking</li>
+                <li>Xác nhận đặt phòng khách sạn</li>
+                <li>Lịch trình chi tiết</li>
+                <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
               </ul>
             </div>
             
@@ -3594,6 +4062,10 @@
                 <li>Thư mời/ quyết định thưởng của công ty, danh sách đoàn có dấu</li>
                 <li>Xác nhận công ty chi trả chi phí (nếu có)</li>
                 <li>Bộ hồ sơ tài chính của công ty chi trả</li>
+                <li>Vé máy bay khứ hồi / booking</li>
+                <li>Xác nhận đặt phòng khách sạn</li>
+                <li>Lịch trình chi tiết</li>
+                <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
               </ul>
             </div>
             
@@ -3601,6 +4073,10 @@
               <h4 class="font-bold text-indigo-700 mb-3">Thăm thân</h4>
               <ul class="list-disc ml-5 text-sm space-y-2 text-gray-700">
                 <li>Thư mời của người thân, bản sao hộ chiếu/giấy tờ cư trú người mời, giấy tờ chứng minh quan hệ</li>
+                <li>Vé máy bay khứ hồi / booking</li>
+                <li>Xác nhận đặt phòng khách sạn</li>
+                <li>Lịch trình chi tiết</li>
+                <li>Bảo hiểm du lịch (≥30.000 EUR)</li>
               </ul>
             </div>
           </div>
@@ -7019,7 +7495,9 @@
               <h4 class="font-bold text-lg mb-3">Nơi cung cấp thông tin Bio, Hộ Chiếu</h4>
               <div class="space-y-2 text-gray-700">
                 <p><strong>IOM - TP.HCM</strong></p>
-                <p>Tầng 9, Tòa nhà Cienco<br>180 Nguyễn Thị Minh Khai, Quận 3</p>
+                <p>Tầng 9, Tòa nhà Cienco<br>180 Nguyễn Thị Minh Khai, Phường Xuân Hòa, Hồ Chí Minh</p>
+                <p><strong>IOM - TP.Hà Nội</strong></p>
+                <p>Tầng 2, Tòa nhà Hong Kong Tower<br> 185 phố Huỳnh Thúc Kháng, Phường Láng, Hà Nội</p>
               </div>
             </div>
             
@@ -7624,9 +8102,8 @@
             <!-- Bước 1 -->
             <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-indigo-200 rounded-lg p-5">
               <div class="flex items-start gap-4">
-                <div class="bg-indigo-600 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold flex-shrink-0">1</div>
-                <div class="flex-1">
-                  <h4 class="font-bold text-indigo-800 mb-3 text-lg">Điền đơn DS-160 trực tuyến</h4>
+                <div class="flex-1-ml-4">
+                  <h4 class="font-bold text-indigo-800 mb-3 text-lg">1. Điền đơn DS-160 trực tuyến</h4>
                   <div class="bg-white rounded p-4">
                     <p class="font-semibold text-gray-800 mb-2">Cách thực hiện:</p>
                     <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
@@ -7647,9 +8124,8 @@
             <!-- Bước 2 -->
             <div class="bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-200 rounded-lg p-5">
               <div class="flex items-start gap-4">
-                <div class="bg-purple-600 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold flex-shrink-0">2</div>
-                <div class="flex-1">
-                  <h4 class="font-bold text-purple-800 mb-3 text-lg">Thanh toán lệ phí và Đặt lịch phỏng vấn</h4>
+                <div class="flex-1-ml-4">
+                  <h4 class="font-bold text-purple-800 mb-3 text-lg">2. Thanh toán lệ phí và Đặt lịch phỏng vấn</h4>
                   <div class="bg-white rounded p-4">
                     <p class="font-semibold text-gray-800 mb-2">Cách thực hiện:</p>
                     <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
@@ -7670,9 +8146,8 @@
             <!-- Bước 3 -->
             <div class="bg-gradient-to-r from-green-50 to-teal-50 border-2 border-green-200 rounded-lg p-5">
               <div class="flex items-start gap-4">
-                <div class="bg-green-600 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold flex-shrink-0">3</div>
-                <div class="flex-1">
-                  <h4 class="font-bold text-green-800 mb-3 text-lg">Chuẩn bị tài liệu và Đi phỏng vấn</h4>
+                <div class="flex-1-ml-4">
+                  <h4 class="font-bold text-green-800 mb-3 text-lg">3. Chuẩn bị tài liệu và Đi phỏng vấn</h4>
                   <div class="bg-white rounded p-4 mb-3">
                     <p class="font-semibold text-gray-800 mb-2">Giấy tờ BẮT BUỘC mang theo:</p>
                     <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
@@ -7714,9 +8189,8 @@
             <!-- Bước 4 -->
             <div class="bg-gradient-to-r from-orange-50 to-red-50 border-2 border-orange-200 rounded-lg p-5">
               <div class="flex items-start gap-4">
-                <div class="bg-orange-600 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold flex-shrink-0">4</div>
-                <div class="flex-1">
-                  <h4 class="font-bold text-orange-800 mb-3 text-lg">Nhận kết quả và Hộ chiếu</h4>
+                <div class="flex-1-ml-4">
+                  <h4 class="font-bold text-orange-800 mb-3 text-lg">4. Nhận kết quả và Hộ chiếu</h4>
                   <div class="bg-white rounded p-4">
                      <li><strong class="text-green-700">✓ APPROVED (Được duyệt):</strong> Viên chức giữ hộ chiếu. Visa sẽ được dán vào hộ chiếu và gửi đến địa chỉ bạn đăng ký (qua bưu điện hoặc lấy tại điểm nhận) trong 5-7 ngày làm việc</li>
                       <li><strong class="text-yellow-700">⏳ ADMINISTRATIVE PROCESSING (Xử lý hành chính):</strong> Cần thêm thời gian kiểm tra hồ sơ. Có thể từ vài ngày đến vài tuần. Viên chức sẽ thông báo cụ thể</li>
@@ -7846,63 +8320,6 @@
             </ul>
             <div class="mt-4 p-3 bg-white rounded">
               <p class="text-sm text-gray-700"><strong>💡 Lưu ý:</strong> Ngay cả khi đủ điều kiện miễn phỏng vấn, Lãnh sự quán vẫn có quyền yêu cầu phỏng vấn nếu thấy cần thiết. Quyết định cuối cùng thuộc về Lãnh sự quán.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- FAQ -->
-        <section class="card fade">
-          <h3 class="section-title">❓ Một vài câu hỏi thường gặp (FAQ)</h3>
-          
-          <div class="space-y-3">
-            <div class="bg-white border-2 border-gray-100 rounded-lg p-4">
-              <p class="font-bold text-indigo-700 mb-2">Q: Lệ phí visa Mỹ có được hoàn lại nếu bị từ chối không?</p>
-              <p class="text-sm text-gray-700"><strong>A:</strong> Không. Lệ phí $185 là phí xử lý hồ sơ, không hoàn lại dù kết quả ra sao.</p>
-            </div>
-
-            <div class="bg-white border-2 border-gray-100 rounded-lg p-4">
-              <p class="font-bold text-indigo-700 mb-2">Q: Visa Mỹ có giá trị bao lâu?</p>
-              <p class="text-sm text-gray-700"><strong>A:</strong> Visa du lịch B1/B2 thường được cấp từ 1 năm. Tuy nhiên, mỗi lần nhập cảnh chỉ được ở tối đa 6 tháng (quyết định bởi viên chức hải quan khi nhập cảnh).</p>
-            </div>
-
-            <div class="bg-white border-2 border-gray-100 rounded-lg p-4">
-              <p class="font-bold text-indigo-700 mb-2">Q: Tôi có thể xin lại ngay sau khi bị từ chối không?</p>
-              <p class="text-sm text-gray-700"><strong>A:</strong> Về mặt kỹ thuật là có thể, nhưng không nên. Bạn cần thời gian để cải thiện hồ sơ. Nên chờ ít nhất 3-6 tháng và có thay đổi rõ rệt trong hoàn cảnh.</p>
-            </div>
-
-            <div class="bg-white border-2 border-gray-100 rounded-lg p-4">
-              <p class="font-bold text-indigo-700 mb-2">Q: Tôi có cần đặt vé máy bay và khách sạn trước khi phỏng vấn không?</p>
-              <p class="text-sm text-gray-700"><strong>A:</strong> KHÔNG nên đặt vé máy bay trước khi có visa. Chỉ nên có booking tạm hoặc lịch trình dự kiến. Nhiều người mất tiền vì đặt vé trước rồi bị từ chối visa.</p>
-            </div>
-
-            <div class="bg-white border-2 border-gray-100 rounded-lg p-4">
-              <p class="font-bold text-indigo-700 mb-2">Q: Phỏng vấn bằng tiếng Anh hay tiếng Việt?</p>
-              <p class="text-sm text-gray-700"><strong>A:</strong> Hầu hết viên chức phỏng vấn bằng tiếng Anh, nhưng một số biết tiếng Việt. Bạn có thể yêu cầu phiên dịch nếu không tự tin với tiếng Anh.</p>
-            </div>
-
-            <div class="bg-white border-2 border-gray-100 rounded-lg p-4">
-              <p class="font-bold text-indigo-700 mb-2">Q: Tôi có thể mang điện thoại vào Lãnh sự quán không?</p>
-              <p class="text-sm text-gray-700"><strong>A:</strong> KHÔNG. Điện thoại, máy tính, túi xách lớn, thiết bị điện tử đều không được mang vào. Chỉ mang theo giấy tờ cần thiết trong bì/túi trong suốt.</p>
-            </div>
-
-            <div class="bg-white border-2 border-gray-100 rounded-lg p-4">
-              <p class="font-bold text-indigo-700 mb-2">Q: Nếu được duyệt, bao lâu tôi sẽ nhận được hộ chiếu?</p>
-              <p class="text-sm text-gray-700"><strong>A:</strong> Thường 5-7 ngày làm việc sau phỏng vấn. Hộ chiếu sẽ được gửi đến địa chỉ bạn đăng ký hoặc bạn có thể đến điểm nhận để lấy.</p>
-            </div>
-
-            <div class="bg-white border-2 border-gray-100 rounded-lg p-4">
-              <p class="font-bold text-indigo-700 mb-2">Q: Tôi có thể đi làm hoặc học tập ở Mỹ với visa B1/B2 không?</p>
-              <p class="text-sm text-gray-700"><strong>A:</strong> KHÔNG. Visa B1/B2 chỉ dành cho du lịch và công tác ngắn hạn. Nếu muốn làm việc hoặc học tập, bạn cần xin visa H1B (lao động) hoặc F1 (du học).</p>
-            </div>
-
-            <div class="bg-white border-2 border-gray-100 rounded-lg p-4">
-              <p class="font-bold text-indigo-700 mb-2">Q: Tôi có cần bảo hiểm du lịch để xin visa Mỹ không?</p>
-              <p class="text-sm text-gray-700"><strong>A:</strong> Không bắt buộc khi xin visa, nhưng MẠNH MẼ khuyến nghị mua bảo hiểm du lịch trước khi đi. Chi phí y tế ở Mỹ rất đắt.</p>
-            </div>
-
-            <div class="bg-white border-2 border-gray-100 rounded-lg p-4">
-              <p class="font-bold text-indigo-700 mb-2">Q: Có dịch vụ nào giúp tăng tỷ lệ đậu visa Mỹ 100% không?</p>
-              <p class="text-sm text-gray-700"><strong>A:</strong> KHÔNG có dịch vụ nào đảm bảo 100% đậu visa Mỹ. Quyết định cuối cùng thuộc về viên chức Lãnh sự quán. Hãy cẩn thận với các công ty hứa hẹn "đảm bảo đậu" vì đây có thể là lừa đảo.</p>
             </div>
           </div>
         </section>
@@ -8135,9 +8552,10 @@
 
 <!-- PHẦN DƯỚI -->
   <footer class="text-center py-8 text-gray-600">
-    <p>© 2025 Tứ Nhật - Visa · Cẩm nang hồ sơ V2.5 </p>
+    <p>© 2025 Tứ Nhật - Visa · Cẩm nang hồ sơ V4.0 </p>
 <p> Tất cả thông tin mang tính tham khảo, cần kiểm tra lại với chuyên viên Visa với từng nước để biết yêu cầu cụ thể chính xác cho từng trường hợp.</p>
     <p class="text-sm mt-2">Kiểm tra yêu cầu Đại sứ quán/Lãnh sự quán trước khi nộp hồ sơ</p>
+    <p class="text-sm mt-2">Liên hệ kỹ thuật: 0366.432.416</p>
   </footer>
 
 <!-- JAVA ADDED -->
@@ -8334,9 +8752,792 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   
 });
+
+// ==================== AI ASSISTANT ====================
+
+let recognition = null;
+let isRecording = false;
+
+// Initialize Speech Recognition
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SpeechRecognition();
+  recognition.lang = 'vi-VN';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    document.getElementById('aiInput').value = transcript;
+    sendAIMessage();
+  };
+  
+  recognition.onerror = (event) => {
+    console.error('Speech recognition error:', event.error);
+    showAIMessage('Xin lỗi, tôi không nghe rõ. Vui lòng thử lại.', 'bot');
+  };
+  
+  recognition.onend = () => {
+    isRecording = false;
+    document.getElementById('voiceBtn').classList.remove('recording');
+  };
+}
+
+// Toggle AI Chat
+function toggleAIChat() {
+  const panel = document.getElementById('aiChatPanel');
+  const toggle = document.getElementById('aiToggle');
+  const notification = document.getElementById('aiNotification');
+  
+  if (panel.classList.contains('active')) {
+    panel.classList.remove('active');
+    toggle.style.display = 'flex';
+  } else {
+    panel.classList.add('active');
+    toggle.style.display = 'none';
+    notification.style.display = 'none';
+  }
+}
+
+// Initialize AI Toggle
+document.getElementById('aiToggle').addEventListener('click', toggleAIChat);
+
+// Toggle Voice Recognition
+function toggleVoiceRecognition() {
+  if (!recognition) {
+    alert('Trình duyệt của bạn không hỗ trợ nhận diện giọng nói.');
+    return;
+  }
+  
+  const voiceBtn = document.getElementById('voiceBtn');
+  
+  if (isRecording) {
+    recognition.stop();
+    isRecording = false;
+    voiceBtn.classList.remove('recording');
+  } else {
+    recognition.start();
+    isRecording = true;
+    voiceBtn.classList.add('recording');
+    showAIMessage('🎤 Đang lắng nghe...', 'bot');
+  }
+}
+
+// Handle AI Input
+function handleAIInput(event) {
+  if (event.key === 'Enter') {
+    sendAIMessage();
+  }
+}
+
+// Send AI Message
+function sendAIMessage() {
+  const input = document.getElementById('aiInput');
+  const message = input.value.trim();
+  
+  if (!message) return;
+  
+  // Show user message
+  showAIMessage(message, 'user');
+  input.value = '';
+  
+  // Show typing indicator
+  showTypingIndicator();
+  
+  // Process message and respond
+  setTimeout(() => {
+    removeTypingIndicator();
+    processAIQuery(message);
+  }, 1000);
+}
+
+// Send Quick Question
+function sendQuickQuestion(question) {
+  document.getElementById('aiInput').value = question;
+  sendAIMessage();
+}
+
+// Show AI Message
+function showAIMessage(content, sender) {
+  const messagesDiv = document.getElementById('aiMessages');
+  const messageDiv = document.createElement('div');
+  messageDiv.className = `ai-message ai-message-${sender}`;
+  
+  messageDiv.innerHTML = `
+    <div class="ai-message-content">
+      ${content}
+    </div>
+  `;
+  
+  messagesDiv.appendChild(messageDiv);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+// Show Typing Indicator
+function showTypingIndicator() {
+  const messagesDiv = document.getElementById('aiMessages');
+  const typingDiv = document.createElement('div');
+  typingDiv.className = 'ai-message ai-message-bot';
+  typingDiv.id = 'typingIndicator';
+  
+  typingDiv.innerHTML = `
+    <div class="ai-message-content">
+      <div class="ai-typing">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  `;
+  
+  messagesDiv.appendChild(typingDiv);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+// Remove Typing Indicator
+function removeTypingIndicator() {
+  const indicator = document.getElementById('typingIndicator');
+  if (indicator) {
+    indicator.remove();
+  }
+}
+
+// Process AI Query
+function processAIQuery(query) {
+  const lowerQuery = query.toLowerCase();
+  
+  // Detect country - Mở rộng danh sách các nước
+  const countries = {
+    // Châu Âu - Schengen
+    'pháp': 'france',
+    'france': 'france',
+    'ý': 'italy',
+    'italy': 'italy',
+    'đức': 'germany',
+    'germany': 'germany',
+    'tây ban nha': 'spain',
+    'spain': 'spain',
+    'na uy': 'norway',
+    'norway': 'norway',
+    'thụy điển': 'sweden',
+    'sweden': 'sweden',
+    'thụy sĩ': 'switzerland',
+    'switzerland': 'switzerland',
+    'đan mạch': 'denmark',
+    'denmark': 'denmark',
+    'phần lan': 'finland',
+    'phan lan': 'finland',
+    'finland': 'finland',
+    'bỉ': 'belgium',
+    'bi': 'belgium',
+    'belgium': 'belgium',
+    'séc': 'czechia',
+    'sec': 'czechia',
+    'czech': 'czechia',
+    'czechia': 'czechia',
+    
+    // Châu Âu khác
+    'anh': 'uk',
+    'uk': 'uk',
+    'united kingdom': 'uk',
+    'vương quốc anh': 'uk',
+    
+    // Châu Á
+    'nhật': 'japan',
+    'nhật bản': 'japan',
+    'nhat ban': 'japan',
+    'japan': 'japan',
+    'hàn quốc': 'southkorea',
+    'hàn': 'southkorea',
+    'han quoc': 'southkorea',
+    'korea': 'southkorea',
+    'trung quốc': 'china',
+    'trung quoc': 'china',
+    'china': 'china',
+    'ấn độ': 'india',
+    'an do': 'india',
+    'india': 'india',
+    'thổ nhĩ kỳ': 'turkey',
+    'tho nhi ky': 'turkey',
+    'turkey': 'turkey',
+    
+    // Châu Đại Dương
+    'úc': 'australia',
+    'uc': 'australia',
+    'australia': 'australia',
+    'new zealand': 'newzealand',
+    'newzealand': 'newzealand',
+    'tân tây lan': 'newzealand',
+    'tan tay lan': 'newzealand',
+    
+    // Châu Mỹ
+    'mỹ': 'usa',
+    'my': 'usa',
+    'usa': 'usa',
+    'america': 'usa',
+    'canada': 'canada',
+    'ca na da': 'canada',
+    'brazil': 'brazil',
+    'bra-xin': 'brazil',
+    'brasilia': 'brazil',
+    'chile': 'chile',
+    'chi lê': 'chile',
+    'cuba': 'cuba',
+    'cu ba': 'cuba',
+    
+    // Châu Phi
+    'nam phi': 'southafrica',
+    'south africa': 'southafrica',
+    'ai cập': 'egypt',
+    'ai cap': 'egypt',
+    'egypt': 'egypt',
+    
+    // Châu Âu - Đông Âu
+    'nga': 'russia',
+    'russia': 'russia'
+  };
+  
+  let detectedCountry = null;
+  for (const [keyword, country] of Object.entries(countries)) {
+    if (lowerQuery.includes(keyword)) {
+      detectedCountry = country;
+      break;
+    }
+  }
+  
+  // Search for specific information
+  if (lowerQuery.includes('hồ sơ') || lowerQuery.includes('giấy tờ') || lowerQuery.includes('cần gì') || lowerQuery.includes('can gi')) {
+    handleDocumentQuery(detectedCountry, lowerQuery);
+  } else if (lowerQuery.includes('tài chính') || lowerQuery.includes('tai chinh') || lowerQuery.includes('tiền') || lowerQuery.includes('tien') || lowerQuery.includes('chi phí') || lowerQuery.includes('chi phi')) {
+    handleFinancialQuery(detectedCountry);
+  } else if (lowerQuery.includes('thời gian') || lowerQuery.includes('thoi gian') || lowerQuery.includes('xét duyệt') || lowerQuery.includes('xet duyet') || lowerQuery.includes('bao lâu') || lowerQuery.includes('bao lau')) {
+    handleTimeQuery(detectedCountry);
+  } else if (lowerQuery.includes('nơi nộp') || lowerQuery.includes('noi nop') || lowerQuery.includes('đâu') || lowerQuery.includes('dau') || lowerQuery.includes('địa chỉ') || lowerQuery.includes('dia chi')) {
+    handleLocationQuery(detectedCountry);
+  } else if (lowerQuery.includes('công việc') || lowerQuery.includes('cong viec') || lowerQuery.includes('việc làm') || lowerQuery.includes('viec lam')) {
+    handleEmploymentQuery(detectedCountry);
+  } else if (lowerQuery.includes('du lịch') || lowerQuery.includes('du lich') || lowerQuery.includes('tour')) {
+    handleTravelQuery(detectedCountry);
+  } else if (detectedCountry) {
+    openCountryModal(detectedCountry);
+  } else {
+    showSmartSuggestions(lowerQuery);
+  }
+}
+
+// Handle Document Query - Cập nhật
+function handleDocumentQuery(country, query) {
+  if (!country) {
+    showAIMessage('Vui lòng cho tôi biết bạn muốn xin visa nước nào? (Ví dụ: Pháp, Nhật, Úc, Canada, v.v.)', 'bot');
+    showCountrySuggestions();
+    return;
+  }
+  
+  let response = `<p><strong>📋 Hồ sơ visa ${getCountryName(country)}:</strong></p><ul class="mt-2 space-y-1 text-sm">`;
+  
+  if (query.includes('cá nhân') || query.includes('ca nhan') || query.includes('chung')) {
+    response += `
+      <li>✅ CCCD/CMND (bản công chứng)</li>
+      <li>✅ Hộ chiếu còn hạn ≥ 6 tháng</li>
+      <li>✅ 2 ảnh thẻ 3.5x4.5cm (nền trắng)</li>
+      <li>✅ Giấy xác nhận cư trú (CT07/CT08)</li>
+      <li>✅ Giấy khai sinh (nếu cần)</li>
+    `;
+  }
+  
+  if (query.includes('tài chính') || query.includes('tai chinh')) {
+    response += `
+      <li>💰 Sao kê ngân hàng 3 tháng</li>
+      <li>💰 Sổ tiết kiệm (100-150 triệu)</li>
+      <li>💰 Xác nhận lương 3 tháng</li>
+      <li>💰 Chứng minh nguồn thu nhập</li>
+    `;
+  }
+  
+  if (query.includes('công việc') || query.includes('cong viec')) {
+    response += `
+      <li>💼 Hợp đồng lao động có dấu</li>
+      <li>💼 Xác nhận công việc có dấu</li>
+      <li>💼 Thư nghỉ phép có dấu</li>
+      <li>💼 Bảng lương 3 tháng</li>
+    `;
+  }
+  
+  if (!query.includes('tài chính') && !query.includes('công việc') && !query.includes('cá nhân')) {
+    response += `
+      <li>✅ CCCD/Hộ chiếu</li>
+      <li>💰 Hồ sơ tài chính</li>
+      <li>💼 Hồ sơ công việc</li>
+      <li>✈️ Hồ sơ chuyến đi</li>
+    `;
+  }
+  
+  response += `</ul><p class="mt-3 text-sm text-gray-600">💡 Đây là hồ sơ cơ bản, có thể khác nhau tùy trường hợp.</p>`;
+  
+  showAIMessage(response, 'bot');
+  showAIMessage(`<button onclick="openCountryModal('${country}')" class="mt-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors shadow-lg">📖 Xem chi tiết đầy đủ ${getCountryName(country)}</button>`, 'bot');
+}
+
+// Handle Financial Query - Cập nhật
+function handleFinancialQuery(country) {
+  if (!country) {
+    showAIMessage('Bạn muốn hỏi về tài chính visa nước nào?', 'bot');
+    showCountrySuggestions();
+    return;
+  }
+  
+  const financialRequirements = {
+    'france': '100-150 triệu VNĐ',
+    'italy': '100-150 triệu VNĐ',
+    'germany': '100-150 triệu VNĐ',
+    'spain': '100-150 triệu VNĐ',
+    'norway': '100-150 triệu VNĐ',
+    'sweden': '100-150 triệu VNĐ',
+    'denmark': '100-150 triệu VNĐ',
+    'switzerland': '100-150 triệu VNĐ',
+    'finland': '100-150 triệu VNĐ',
+    'belgium': '100-150 triệu VNĐ',
+    'czechia': '80-100 triệu VNĐ',
+    'uk': '120-180 triệu VNĐ',
+    'japan': '80-120 triệu VNĐ',
+    'southkorea': '80-120 triệu VNĐ',
+    'china': '50-80 triệu VNĐ',
+    'india': '40-60 triệu VNĐ',
+    'turkey': '60-80 triệu VNĐ',
+    'usa': '200-300 triệu VNĐ',
+    'canada': '150-250 triệu VNĐ',
+    'australia': '150-200 triệu VNĐ',
+    'newzealand': '120-180 triệu VNĐ',
+    'brazil': '60-100 triệu VNĐ',
+    'chile': '60-100 triệu VNĐ',
+    'cuba': '40-60 triệu VNĐ',
+    'southafrica': '80-120 triệu VNĐ',
+    'egypt': '50-80 triệu VNĐ',
+    'russia': '60-100 triệu VNĐ'
+  };
+  
+  const amount = financialRequirements[country] || '100-150 triệu VNĐ';
+  
+  const response = `
+    <p><strong>💰 Hồ sơ tài chính visa ${getCountryName(country)}:</strong></p>
+    <div class="mt-3 p-3 bg-green-50 rounded-lg">
+      <p class="text-lg font-bold text-green-700">💵 Số dư khuyến nghị: ${amount}/người</p>
+    </div>
+    <ul class="mt-3 space-y-2 text-sm">
+      <li>📊 Sao kê 3 tháng gần nhất</li>
+      <li>📈 Nguồn thu nhập ổn định, rõ ràng</li>
+      <li>⏰ Tiền có sẵn từ 3-6 tháng trở lên</li>
+      <li>✅ Không có giao dịch bất thường</li>
+    </ul>
+    <div class="mt-3 p-3 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+      <p class="text-sm text-yellow-800"><strong>⚠️ Lưu ý quan trọng:</strong></p>
+      <ul class="mt-1 text-xs text-yellow-700 space-y-1">
+        <li>❌ KHÔNG mở sổ mới ngay trước khi nộp</li>
+        <li>❌ KHÔNG chuyển tiền vào tài khoản đột ngột</li>
+        <li>✅ Nên có nguồn gốc rõ ràng (lương, kinh doanh)</li>
+      </ul>
+    </div>
+  `;
+  
+  showAIMessage(response, 'bot');
+  showAIMessage(`<button onclick="openCountryModal('${country}')" class="mt-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors shadow-lg">📖 Xem chi tiết tài chính ${getCountryName(country)}</button>`, 'bot');
+}
+
+// Handle Time Query - Cập nhật
+function handleTimeQuery(country) {
+  if (!country) {
+    showAIMessage('Bạn muốn hỏi về thời gian xét duyệt visa nước nào?', 'bot');
+    showCountrySuggestions();
+    return;
+  }
+  
+  const timeData = {
+    'france': { time: '15-20 ngày', type: 'Schengen' },
+    'italy': { time: '15 ngày', type: 'Schengen' },
+    'germany': { time: '15-20 ngày', type: 'Schengen' },
+    'spain': { time: '15-20 ngày', type: 'Schengen' },
+    'norway': { time: '15-20 ngày', type: 'Schengen' },
+    'sweden': { time: '15-20 ngày', type: 'Schengen' },
+    'denmark': { time: '15-20 ngày', type: 'Schengen' },
+    'switzerland': { time: '10-25 ngày', type: 'Schengen' },
+    'finland': { time: '15-20 ngày', type: 'Schengen' },
+    'belgium': { time: '15-20 ngày', type: 'Schengen' },
+    'czechia': { time: '15-20 ngày', type: 'Schengen' },
+    'uk': { time: '15-25 ngày', type: 'Không Schengen' },
+    'japan': { time: '5-7 ngày', type: 'Visa truyền thống' },
+    'southkorea': { time: '5-10 ngày', type: 'E-Visa/Truyền thống' },
+    'china': { time: '5-10 ngày', type: 'Visa truyền thống' },
+    'india': { time: '5-10 ngày', type: 'E-Visa' },
+    'turkey': { time: '5-10 ngày', type: 'E-Visa' },
+    'usa': { time: '4-6 tuần', type: 'Visa phi di trú' },
+    'canada': { time: '3-6 tuần', type: 'Visa truyền thống' },
+    'australia': { time: '15-30 ngày', type: 'E-Visa' },
+    'newzealand': { time: '15-25 ngày', type: 'E-Visa' },
+    'brazil': { time: '15-30 ngày', type: 'E-Visa' },
+    'chile': { time: '10-20 ngày', type: 'E-Visa' },
+    'cuba': { time: '5-10 ngày', type: 'Tourist Card' },
+    'southafrica': { time: '15-30 ngày', type: 'Visa truyền thống' },
+    'egypt': { time: '7-14 ngày', type: 'E-Visa' },
+    'russia': { time: '10-20 ngày', type: 'Visa truyền thống' }
+  };
+  
+  const info = timeData[country] || { time: '15-30 ngày', type: 'Visa truyền thống' };
+  
+  const response = `
+    <p><strong>⏱️ Thời gian xét duyệt visa ${getCountryName(country)}:</strong></p>
+    <div class="mt-3 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+      <p class="text-2xl font-bold text-blue-700">${info.time}</p>
+      <p class="text-sm text-blue-600 mt-1">Loại: ${info.type}</p>
+    </div>
+    <div class="mt-3 p-3 bg-gray-50 rounded-lg">
+      <p class="text-xs text-gray-600"><strong>📌 Lưu ý:</strong></p>
+      <ul class="mt-1 text-xs text-gray-600 space-y-1">
+        <li>• Thời gian có thể thay đổi theo từng hồ sơ</li>
+        <li>• Nên nộp trước 4-6 tuần so với ngày dự định đi</li>
+        <li>• Mùa cao điểm có thể xử lý lâu hơn</li>
+      </ul>
+    </div>
+  `;
+  
+  showAIMessage(response, 'bot');
+}
+
+// Handle Location Query - Cập nhật
+function handleLocationQuery(country) {
+  if (!country) {
+    showAIMessage('Bạn muốn hỏi về nơi nộp hồ sơ visa nước nào?', 'bot');
+    showCountrySuggestions();
+    return;
+  }
+  
+  showAIMessage(`📍 Đang tìm thông tin nơi nộp hồ sơ visa ${getCountryName(country)}...`, 'bot');
+  
+  setTimeout(() => {
+    openCountryModal(country);
+  }, 500);
+}
+
+// Handle Employment Query - Mới
+function handleEmploymentQuery(country) {
+  if (!country) {
+    showAIMessage('Bạn muốn hỏi về hồ sơ công việc cho visa nước nào?', 'bot');
+    showCountrySuggestions();
+    return;
+  }
+  
+  const response = `
+    <p><strong>💼 Hồ sơ công việc visa ${getCountryName(country)}:</strong></p>
+    <ul class="mt-3 space-y-2 text-sm">
+      <li><strong>Nhân viên:</strong>
+        <ul class="ml-4 mt-1 space-y-1 text-xs">
+          <li>• Hợp đồng lao động có dấu</li>
+          <li>• Xác nhận công việc có dấu</li>
+          <li>• Thư nghỉ phép có dấu</li>
+          <li>• Bảng lương 3 tháng</li>
+        </ul>
+      </li>
+      <li><strong>Chủ doanh nghiệp:</strong>
+        <ul class="ml-4 mt-1 space-y-1 text-xs">
+          <li>• Giấy phép kinh doanh</li>
+          <li>• Biên lai thuế 3 tháng</li>
+          <li>• Sao kê công ty</li>
+        </ul>
+      </li>
+      <li><strong>Sinh viên:</strong>
+        <ul class="ml-4 mt-1 space-y-1 text-xs">
+          <li>• Giấy xác nhận sinh viên</li>
+          <li>• Giấy xin nghỉ học</li>
+          <li>• Thư bảo lãnh tài chính</li>
+        </ul>
+      </li>
+    </ul>
+  `;
+  
+  showAIMessage(response, 'bot');
+  showAIMessage(`<button onclick="openCountryModal('${country}')" class="mt-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors shadow-lg">📖 Xem chi tiết công việc ${getCountryName(country)}</button>`, 'bot');
+}
+
+// Handle Travel Query - Mới
+function handleTravelQuery(country) {
+  if (!country) {
+    showAIMessage('Bạn muốn hỏi về hồ sơ du lịch cho visa nước nào?', 'bot');
+    showCountrySuggestions();
+    return;
+  }
+  
+  const response = `
+    <p><strong>✈️ Hồ sơ du lịch visa ${getCountryName(country)}:</strong></p>
+    <ul class="mt-3 space-y-2 text-sm">
+      <li>✅ Vé máy bay khứ hồi (hoặc booking)</li>
+      <li>✅ Xác nhận đặt phòng khách sạn</li>
+      <li>✅ Lịch trình chi tiết từng ngày</li>
+      <li>✅ Bảo hiểm du lịch (≥ 30.000 EUR cho Schengen)</li>
+    </ul>
+    <div class="mt-3 p-3 bg-blue-50 rounded-lg">
+      <p class="text-sm text-blue-800"><strong>💡 Mẹo:</strong></p>
+      <ul class="mt-1 text-xs text-blue-700 space-y-1">
+        <li>• Lịch trình nên logic, không quá dày</li>
+        <li>• Booking có thể hủy miễn phí</li>
+        <li>• Thông tin phải khớp với tờ khai</li>
+      </ul>
+    </div>
+  `;
+  
+  showAIMessage(response, 'bot');
+  showAIMessage(`<button onclick="openCountryModal('${country}')" class="mt-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors shadow-lg">📖 Xem chi tiết du lịch ${getCountryName(country)}</button>`, 'bot');
+}
+
+// Show Country Suggestions - Mới
+function showCountrySuggestions() {
+  const response = `
+    <p class="mb-3">Chọn châu lục hoặc quốc gia bạn quan tâm:</p>
+    <div class="grid grid-cols-2 gap-2">
+      <button onclick="sendQuickQuestion('Visa Châu Âu')" class="p-2 bg-blue-50 hover:bg-blue-100 rounded text-sm text-left">🇪🇺 Châu Âu</button>
+      <button onclick="sendQuickQuestion('Visa Châu Á')" class="p-2 bg-green-50 hover:bg-green-100 rounded text-sm text-left">🌏 Châu Á</button>
+      <button onclick="sendQuickQuestion('Visa Châu Úc')" class="p-2 bg-yellow-50 hover:bg-yellow-100 rounded text-sm text-left">🦘 Châu Úc</button>
+      <button onclick="sendQuickQuestion('Visa Châu Mỹ')" class="p-2 bg-red-50 hover:bg-red-100 rounded text-sm text-left">🌎 Châu Mỹ</button>
+    </div>
+  `;
+  showAIMessage(response, 'bot');
+}
+
+// Show Smart Suggestions - Mới
+function showSmartSuggestions(query) {
+  let response = 'Tôi có thể giúp bạn với các thông tin sau:<br><br>';
+  
+  if (query.includes('châu âu') || query.includes('chau au') || query.includes('europe')) {
+    response += `
+      <p class="mb-2"><strong>🇪🇺 Các nước Châu Âu phổ biến:</strong></p>
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <button onclick="sendQuickQuestion('Visa Pháp')" class="p-2 bg-blue-50 hover:bg-blue-100 rounded text-sm">🇫🇷 Pháp</button>
+        <button onclick="sendQuickQuestion('Visa Đức')" class="p-2 bg-blue-50 hover:bg-blue-100 rounded text-sm">🇩🇪 Đức</button>
+        <button onclick="sendQuickQuestion('Visa Ý')" class="p-2 bg-blue-50 hover:bg-blue-100 rounded text-sm">🇮🇹 Ý</button>
+        <button onclick="sendQuickQuestion('Visa Tây Ban Nha')" class="p-2 bg-blue-50 hover:bg-blue-100 rounded text-sm">🇪🇸 Tây Ban Nha</button>
+        <button onclick="sendQuickQuestion('Visa Anh')" class="p-2 bg-blue-50 hover:bg-blue-100 rounded text-sm">🇬🇧 Anh</button>
+        <button onclick="sendQuickQuestion('Visa Thụy Sĩ')" class="p-2 bg-blue-50 hover:bg-blue-100 rounded text-sm">🇨🇭 Thụy Sĩ</button>
+      </div>
+    `;
+  } else if (query.includes('châu á') || query.includes('chau a') || query.includes('asia')) {
+    response += `
+      <p class="mb-2"><strong>🌏 Các nước Châu Á phổ biến:</strong></p>
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <button onclick="sendQuickQuestion('Visa Nhật')" class="p-2 bg-green-50 hover:bg-green-100 rounded text-sm">🇯🇵 Nhật Bản</button>
+        <button onclick="sendQuickQuestion('Visa Hàn Quốc')" class="p-2 bg-green-50 hover:bg-green-100 rounded text-sm">🇰🇷 Hàn Quốc</button>
+        <button onclick="sendQuickQuestion('Visa Trung Quốc')" class="p-2 bg-green-50 hover:bg-green-100 rounded text-sm">🇨🇳 Trung Quốc</button>
+        <button onclick="sendQuickQuestion('Visa Ấn Độ')" class="p-2 bg-green-50 hover:bg-green-100 rounded text-sm">🇮🇳 Ấn Độ</button>
+        <button onclick="sendQuickQuestion('Visa Thổ Nhĩ Kỳ')" class="p-2 bg-green-50 hover:bg-green-100 rounded text-sm">🇹🇷 Thổ Nhĩ Kỳ</button>
+      </div>
+    `;
+  } else {
+    response += `
+      <div class="space-y-2">
+        <button onclick="sendQuickQuestion('Visa Châu Âu')" class="block w-full p-2 bg-blue-50 hover:bg-blue-100 rounded text-sm text-left">🇪🇺 Visa Châu Âu (Schengen)</button>
+        <button onclick="sendQuickQuestion('Visa Nhật Bản')" class="block w-full p-2 bg-green-50 hover:bg-green-100 rounded text-sm text-left">🇯🇵 Visa Nhật Bản</button>
+        <button onclick="sendQuickQuestion('Visa Úc')" class="block w-full p-2 bg-yellow-50 hover:bg-yellow-100 rounded text-sm text-left">🇦🇺 Visa Úc</button>
+        <button onclick="sendQuickQuestion('Visa Canada')" class="block w-full p-2 bg-red-50 hover:bg-red-100 rounded text-sm text-left">🇨🇦 Visa Canada</button>
+        <button onclick="sendQuickQuestion('Visa Mỹ')" class="block w-full p-2 bg-red-50 hover:bg-red-100 rounded text-sm text-left">🇺🇸 Visa Mỹ</button>
+      </div>
+    `;
+  }
+  
+  showAIMessage(response, 'bot');
+}
+
+// Open Country Modal - Cập nhật (tiếp theo)
+function openCountryModal(country) {
+  const modal = document.getElementById(`modal-${country}`);
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    showAIMessage(`✅ Đã mở thông tin chi tiết về visa ${getCountryName(country)}!`, 'bot');
+    setTimeout(() => {
+      toggleAIChat();
+    }, 1000);
+  } else {
+    showAIMessage(`
+      <p>Xin lỗi, hiện tại chưa có thông tin chi tiết về visa ${getCountryName(country)} trong hệ thống.</p>
+      <p class="mt-2 text-sm text-gray-600">Bạn có thể kiểm tra menu bên trái hoặc hỏi về các nước khác.</p>
+    `, 'bot');
+    showCountrySuggestions();
+  }
+}
+
+// Get Country Name - Cập nhật đầy đủ
+function getCountryName(countryCode) {
+  const names = {
+    // Châu Âu - Schengen
+    'france': 'Pháp',
+    'italy': 'Ý',
+    'germany': 'Đức',
+    'spain': 'Tây Ban Nha',
+    'norway': 'Na Uy',
+    'sweden': 'Thụy Điển',
+    'denmark': 'Đan Mạch',
+    'switzerland': 'Thụy Sĩ',
+    'finland': 'Phần Lan',
+    'belgium': 'Bỉ',
+    'czechia': 'Séc',
+    
+    // Châu Âu khác
+    'uk': 'Vương Quốc Anh',
+    
+    // Châu Á
+    'japan': 'Nhật Bản',
+    'southkorea': 'Hàn Quốc',
+    'china': 'Trung Quốc',
+    'india': 'Ấn Độ',
+    'turkey': 'Thổ Nhĩ Kỳ',
+    
+    // Châu Đại Dương
+    'australia': 'Úc',
+    'newzealand': 'New Zealand',
+    
+    // Châu Mỹ
+    'usa': 'Mỹ',
+    'canada': 'Canada',
+    'brazil': 'Brazil',
+    'chile': 'Chile',
+    'cuba': 'Cuba',
+    
+    // Châu Phi
+    'southafrica': 'Nam Phi',
+    'egypt': 'Ai Cập',
+    
+    // Châu Âu - Đông Âu
+    'russia': 'Nga'
+  };
+  return names[countryCode] || countryCode;
+}
+
+// Show notification
+function showAINotification() {
+  const notification = document.getElementById('aiNotification');
+  notification.style.display = 'flex';
+  setTimeout(() => {
+    notification.style.display = 'none';
+  }, 3000);
+}
   </script>
 <!-- PWA Installer -->
 <script src="./pwa-installer.js"></script>
 
+<script>
+/* THEME POSTCARD */
+(function(){
+const P={ink:'#1f5560',red:'#d9644f',gold:'#e8b04a',pink:'#f0a3a0',green:'#7fb28a',lg:'#bfdcc2',sand:'#e9d29a',white:'#fff',sky:'#a9c8e6',dk:'#3d7480'};
+const g=(c)=>`<path d="M0 84q30-12 60-4t60-6v18H0z" fill="${c||P.lg}"/>`;
+const A={
+eiffel:`<path d="M60 6l-5 28-9 38h-8l-8 14h20l10-20 10 20h20l-8-14h-8l-9-38z" fill="${P.gold}"/><path d="M50 40h20M46 58h28" stroke="#fff" stroke-width="2"/>`,
+opera:`<path d="M20 76q8-34 30-36q-6 18-6 36zM44 76q10-40 36-40q-8 20-8 40zM70 76q8-26 28-28q-4 14-4 28z" fill="#fff"/><path d="M14 76h92v6H14z" fill="${P.sky}"/>`,
+fuji:`<path d="M10 84l36-58q14-14 28 0l36 58z" fill="#8fb3c9"/><path d="M38 40q8 6 14 0t12 2 12 0l-6-10q-10-8-20 0z" fill="#fff"/>`,
+liberty:`<path d="M52 82v-22l8-6 8 6v22z" fill="#8fc0a0"/><path d="M56 54v-22q4-4 8 0v22z" fill="#8fc0a0"/><circle cx="60" cy="26" r="7" fill="#8fc0a0"/><path d="M50 22l-4-8M55 19l-2-9M60 18v-9M65 19l2-9M70 22l4-8M74 36v-16" stroke="#8fc0a0" stroke-width="2.5"/><circle cx="74" cy="16" r="3.5" fill="${P.gold}"/>`,
+taj:`<path d="M30 82V46h60v36z" fill="#fff"/><path d="M44 46q16-34 32 0z" fill="${P.green}"/><path d="M60 14v10" stroke="${P.gold}" stroke-width="3"/><path d="M20 82V40M100 82V40" stroke="#fff" stroke-width="7"/><path d="M54 82V62q6-8 12 0v20z" fill="${P.sky}"/>`,
+pagoda:`<path d="M36 82V68h48v14zM42 68V56h36v12zM48 56V46h24v10z" fill="${P.red}"/><path d="M26 68h68l-8-8H34zM32 56h56l-8-8H40zM40 46h40l-8-8H48z" fill="${P.gold}"/><path d="M60 38V22" stroke="${P.ink}" stroke-width="3"/>`,
+temple:`<path d="M44 82V58h32v24zM50 58V44h20v14zM55 44V30h10v14z" fill="${P.gold}"/><path d="M60 8l5 22h-10z" fill="${P.red}"/><path d="M38 82V68l6-6M82 82V68l-6-6" stroke="${P.gold}" stroke-width="5"/>`,
+mosque:`<path d="M30 82V52h60v30z" fill="#fff"/><path d="M40 52q20-34 40 0z" fill="${P.sky}"/><path d="M60 12v8" stroke="${P.gold}" stroke-width="3"/><path d="M20 82V34l4-8 4 8v48zM92 82V34l4-8 4 8v48z" fill="#f4e6c6"/>`,
+colosseum:`<path d="M16 82V44q44-16 88 0v38z" fill="#e8c28a"/><path d="M28 74v-12q4-5 8 0v12zM46 74v-14q4-5 8 0v14zM64 74v-14q4-5 8 0v14zM82 74v-12q4-5 8 0v12z" fill="${P.ink}" opacity=".55"/>`,
+gate:`<path d="M22 82V40h76v42z" fill="#e8d6a8"/><path d="M26 40h68v-8H26z" fill="#d7bf86"/><path d="M52 24l8-12 8 12z" fill="${P.green}"/><path d="M34 82V50M50 82V50M70 82V50M86 82V50" stroke="#fff" stroke-width="5"/>`,
+arch:`<path d="M26 82V36h68v46z" fill="${P.red}"/><path d="M46 82V54q14-18 28 0v28z" fill="#fbeedd"/><path d="M26 36h68" stroke="${P.gold}" stroke-width="5"/>`,
+windmill:`<path d="M48 84l5-38h14l5 38z" fill="#fff"/><path d="M50 46q10-12 20 0z" fill="${P.red}"/><path d="M60 40L28 18M60 40l32 22M60 40L36 70M60 40l22-30" stroke="${P.dk}" stroke-width="3.5" stroke-linecap="round"/>`,
+bigben:`<path d="M50 84V32h20v52z" fill="#e8c28a"/><path d="M52 32l8-24 8 24z" fill="${P.dk}"/><circle cx="60" cy="44" r="7" fill="#fff"/><path d="M60 40v4h4" stroke="${P.ink}" stroke-width="1.5" fill="none"/><path d="M26 84V62h24v22z" fill="#d7bf86"/>`,
+pyramid:`<path d="M10 84L52 28l42 56z" fill="${P.sand}"/><path d="M52 28l42 56H52z" fill="#d7ba78"/><path d="M70 84l24-30 22 30z" fill="#f1dfae"/><circle cx="96" cy="22" r="8" fill="${P.gold}"/>`,
+towers:`<path d="M34 84V28l8-14 8 14v56zM66 84V28l8-14 8 14v56z" fill="${P.sky}"/><path d="M50 52h16v6H50z" fill="#fff"/><path d="M38 30v50M70 30v50" stroke="#fff" stroke-width="2"/>`,
+spire:`<path d="M52 84V40l8-24 8 24v44z" fill="${P.sky}"/><path d="M60 16V4" stroke="${P.ink}" stroke-width="2"/><path d="M36 84V56l6-8 6 8v28zM72 84V56l6-8 6 8v28z" fill="#cfe0ef"/>`,
+cn:`<path d="M56 84V30h8v54z" fill="#e0e0e0"/><ellipse cx="60" cy="38" rx="14" ry="6" fill="#bcd2e4"/><path d="M60 32V4" stroke="${P.red}" stroke-width="3"/>`,
+mountain:`<path d="M6 84l34-50 22 28 18-22 34 44z" fill="#9db9a0"/><path d="M34 42l6-8 6 8-6-3z" fill="#fff"/><circle cx="96" cy="26" r="9" fill="${P.gold}"/>`,
+palm:`<path d="M60 84q4-30 0-50" stroke="#a8743a" stroke-width="5" fill="none"/><path d="M60 34q-22-6-30 10M60 34q-10-20-28-14M60 34q10-20 30-12M60 34q22-4 28 12" stroke="${P.green}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="96" cy="26" r="9" fill="${P.gold}"/>`
+};
+const M={eiffel:['france','monaco'],opera:['australia','newzealand'],fuji:['japan'],liberty:['usa','cuba'],taj:['india','bhutan','maldives'],pagoda:['southkorea','china','mongolia','laos','myanmar'],temple:['thailand','cambodia','timorleste','indonesia','brunei','philippines'],mosque:['turkey','azerbaijan','qatar','uae','egypt_x'],colosseum:['italy','greece'],gate:['germany','czechia','hungary','austria','romania'],arch:['spain','portugal','mexico','brazil','argentina','chile','venezuela'],windmill:['netherlands','belgium','denmark'],bigben:['uk','ireland'],pyramid:['egypt','southafrica'],towers:['malaysia','singapore'],spire:['russia','finland','sweden'],cn:['canada'],mountain:['switzerland','norway','iceland'],palm:['dominicanrepublic','jamaica']};
+const map={};for(const k in M)M[k].forEach(c=>map[c]=k);
+const bgs=['#ece4d3','#dfe8f4','#dcebdc','#f3e6d4','#f6e1dc','#e5e9f6'];
+const B=/\/github\/[^/]*$/.test(location.pathname)?'':'github/';
+const ST=new Set('vietnam southkorea japan thailand singapore china taiwan hongkong australia france uk italy usa canada brazil egypt india netherlands switzerland spain germany russia greece turkey indonesia philippines malaysia cambodia laos myanmar newzealand southafrica mexico argentina peru cuba belgium portugal sweden norway denmark finland austria czechia hungary poland ireland iceland morocco kenya saudiarabia uae qatar maldives srilanka nepal mongolia brunei timorleste fiji colombia chile madagascar croatia romania ukraine ecuador bolivia panama png jamaica pakistan iran jordan monaco luxembourg bulgaria albania ethiopia azerbaijan bhutan venezuela georgia northkorea dominicanrepublic'.split(' '));
+function art(id,i){if(ST.has(id))return `<img class="pc-art pc-st" src="${B}stickers/${id}.webp" alt="" loading="lazy" decoding="async">`;const k=map[id]||(i%2?'mountain':'palm');return `<svg class="pc-art" viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${A[k]}${g(i%2?'#cfe5cc':'#bcd9c0')}</svg>`}
+function build(){
+ let n=0;document.querySelectorAll('.country-card:not(.pc)').forEach(c=>{
+  const m=(c.getAttribute('onclick')||'').match(/openModal\('(\w+)'\)/);if(!m)return;
+  const flag=(c.querySelector('.country-flag')||{}).textContent||'',name=(c.querySelector('h2')||{}).textContent||'';
+  const chips=[...c.querySelectorAll('.badge')].map(b=>b.textContent.trim());
+  const tag=chips[0]||'';const rest=chips.slice(1);
+  c.className='country-card pc';c.style.setProperty('--bg',bgs[n%bgs.length]);c.dataset.name=name.trim().toLowerCase();
+  c.innerHTML=`<span class="pc-flag">${flag.trim()}</span><h3 class="pc-name">${name.trim()}</h3><div class="pc-tag">${tag}</div>${art(m[1],n)}<div class="pc-meta">${rest.map(r=>`<span>${r}</span>`).join('')||`<span>${tag}</span>`}</div>`;
+  c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('keydown',e=>{if(e.key==='Enter')c.click()});n++});
+const SEC={asia:'asia','europe-schengen':'europe','europe-other':'europe',africa:'africa',northamerica:'americas',southamerica:'americas',caribbean:'trip','oceania-extended':'oceania'};
+ document.querySelectorAll('section.mb-12>button[onclick*="toggleCountrySection"]').forEach(b=>{const m=b.getAttribute('onclick').match(/'([\w-]+)'/);const e=b.querySelector('.text-6xl');
+  if(m&&SEC[m[1]]&&e&&!e.querySelector('img')){e.innerHTML=`<img class="sec-st" src="${B}stickers/continents/${SEC[m[1]]}.webp" alt="" decoding="async">`}});
+ const h=document.querySelector('header#home');
+ if(h&&!document.getElementById('pcSearch')){h.insertAdjacentHTML('beforeend','<div class="pc-search"><input id="pcSearch" type="search" placeholder="Tìm quốc gia hoặc loại visa…" autocomplete="off"></div>');
+  h.insertAdjacentHTML('afterend','<p class="pc-empty" id="pcEmpty">Không tìm thấy kết quả phù hợp.</p>');
+  document.getElementById('pcSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let hit=0;
+   document.querySelectorAll('.country-card.pc').forEach(c=>{const ok=!q||(c.dataset.name+' '+c.textContent.toLowerCase()).includes(q);c.style.display=ok?'':'none';if(ok)hit++});
+   if(q)document.querySelectorAll('[id$="-grid"]').forEach(x=>x.style.display='grid');
+   document.getElementById('pcEmpty').style.display=hit?'none':'block'})}
+}
+build();
+/* ===== MODAL: màu theo khu vực · sticker · icon duotone ===== */
+const RC={asia:'#1f5560','europe-schengen':'#34567f','europe-other':'#8a4a5c',africa:'#b9783f',northamerica:'#46805a',southamerica:'#5f8a80',caribbean:'#2b8a99','oceania-extended':'#4a7fb0'};
+const S=(b)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg>`;
+const f=d=>`<path class="f" d="${d}"/>`,l=d=>`<path class="l" d="${d}"/>`;
+const IC={
+bulb:S(f('M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2v.5h5V16c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z')+l('M9.5 19.5h5M10.5 22h3')),
+warn:S(f('M12 3.5l9.5 16.5h-19z')+l('M12 10v4.5M12 17.4v.2')),
+check:S('<circle class="f" cx="12" cy="12" r="9"/>'+l('M7.5 12.5l3 3 6-6.5')),
+cross:S('<circle class="f" cx="12" cy="12" r="9"/>'+l('M9 9l6 6M15 9l-6 6')),
+clip:S(f('M6.5 4.5h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z')+'<rect x="9" y="2.500" width="6" height="4" rx="1.200"/>'+l('M8.500 12h7M8.500 16h5')),
+timer:S('<circle class="f" cx="12" cy="13.500" r="7.500"/>'+l('M12 13.500V9.500M9.500 3h5M12 3v3M18.500 6.500l1.200-1.200')),
+hour:S(f('M7 3h10c0 5-5 6-5 9 0-3-5-4-5-9z')+f('M7 21h10c0-5-5-6-5-9 0 3-5 4-5 9z')+l('M6 3h12M6 21h12')),
+case:S('<rect class="f" x="3" y="7.500" width="18" height="12" rx="2.500"/>'+l('M9 7.500V6a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 6v1.500M3 13h18')+'<rect x="10.500" y="11.500" width="3" height="3" rx=".8"/>'),
+target:S('<circle class="f" cx="12" cy="12" r="9"/><circle class="l" cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.600"/>'),
+gift:S('<rect class="f" x="4" y="10.500" width="16" height="10" rx="2"/><rect class="f" x="3" y="7" width="18" height="3.500" rx="1.200"/>'+l('M12 7v13.500M12 7c-1-3.500-5.500-3.500-5-1s3.500 1 5 1zm0 0c1-3.500 5.500-3.500 5-1s-3.500 1-5 1z')),
+user:S('<circle class="f" cx="12" cy="8" r="4"/>'+f('M4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6z')),
+coin:S('<circle class="f" cx="12" cy="12" r="9"/>'+l('M14.800 9.300c-.5-1-1.500-1.600-2.800-1.600-1.500 0-2.700.8-2.700 2s1.200 1.700 2.900 2.100 2.900.9 2.900 2.200-1.200 2.100-2.900 2.100c-1.300 0-2.400-.6-3-1.700M12 6v1.700M12 16.300V18')),
+plane:S(f('M21 3L3 10.500l7 2.500 2.500 7z')+l('M10 13L21 3')),
+star:S(f('M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.800-5.200-2.800-5.200 2.800 1-5.800-4.300-4.100 5.900-.8z')),
+globe:S('<circle class="f" cx="12" cy="12" r="9"/>'+l('M3 12h18M12 3c3.500 3.500 3.500 14.500 0 18M12 3c-3.500 3.500-3.500 14.500 0 18')),
+chart:S('<rect class="f" x="4" y="12" width="4" height="8" rx="1"/><rect class="f" x="10" y="5" width="4" height="15" rx="1"/><rect class="f" x="16" y="9" width="4" height="11" rx="1"/>'),
+build:S('<rect class="f" x="5" y="3" width="14" height="18" rx="1.800"/>'+l('M9 7.500h2M13 7.500h2M9 11.500h2M13 11.500h2M10.500 21v-4h3v4')),
+cam:S('<rect class="f" x="3" y="7" width="18" height="13" rx="3"/>'+l('M8.500 7l1.200-2.500h4.600L15.500 7')+'<circle class="l" cx="12" cy="13.500" r="3.500"/>'),
+note:S('<rect class="f" x="5" y="3.500" width="14" height="17" rx="2.200"/>'+l('M8.500 9h7M8.500 13h7M8.500 17h4')),
+cal:S('<rect class="f" x="3.500" y="5" width="17" height="15.500" rx="2.500"/>'+l('M3.500 10h17M8 3v4M16 3v4')+'<circle cx="8.500" cy="14" r=".9"/><circle cx="12" cy="14" r=".9"/><circle cx="15.500" cy="14" r=".9"/>'),
+doc:S(f('M7 3h7l5 5v11.500a1.500 1.500 0 0 1-1.500 1.500h-10A1.500 1.500 0 0 1 6 19.500v-15A1.500 1.500 0 0 1 7 3z')+l('M14 3v5h5M9 13h6M9 17h4')),
+books:S('<rect class="f" x="3.500" y="4" width="4.500" height="16" rx="1"/><rect class="f" x="9.500" y="4" width="4.500" height="16" rx="1"/>'+f('M15.500 6.500l4-1 3 13-4 1z')),
+search:S('<circle class="f" cx="11" cy="11" r="6.500"/>'+l('M16 16l4.500 4.500')),
+beach:S(f('M3 12a9 9 0 0 1 18 0z')+l('M12 12v8M9 20.500h6')),
+cap:S(f('M12 4L2.500 9 12 14l9.500-5z')+l('M6.500 11.500V16c0 1.500 2.500 3 5.500 3s5.500-1.500 5.500-3v-4.500M21.500 9v6')),
+chat:S(f('M4 5.500A2.500 2.500 0 0 1 6.500 3h11A2.500 2.500 0 0 1 20 5.500v8a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4V16A2.500 2.500 0 0 1 4 13.500z')+l('M8.500 8.500h7M8.500 11.500h4')),
+spark:S(f('M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z')+l('M19 16v4M17 18h4'))
+};
+const EM={'💡':'bulb','⚠':'warn','✓':'check','✅':'check','📋':'clip','⏱':'timer','⏳':'hour','💼':'case','🎯':'target','🎁':'gift','👤':'user','👨':'user','👶':'user','💰':'coin','✈':'plane','⭐':'star','🌍':'globe','📊':'chart','🏢':'build','📸':'cam','📝':'note','❌':'cross','✗':'cross','📅':'cal','📄':'doc','📚':'books','🔍':'search','🏖':'beach','🎓':'cap','💬':'chat','✨':'spark'};
+const TONE={bulb:'#d9941a',warn:'#d97706',check:'#2f9e5f',cross:'#d4493c'};
+const EMRE=new RegExp('^\\s*('+Object.keys(EM).join('|')+')\\uFE0F?\\s*','u');
+function icons(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;return /^(OPTION|SELECT|SCRIPT|STYLE|TEXTAREA|BUTTON)$/.test(p.tagName)?NodeFilter.FILTER_REJECT:EMRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+ const L=[];while(w.nextNode())L.push(w.currentNode);
+ L.forEach(n=>{const p=n.parentNode,pv=n.previousSibling;if(pv&&!(pv.nodeType===3&&!pv.nodeValue.trim()))return;
+  const m=n.nodeValue.match(EMRE),k=EM[m[1]],head=/^H[2-5]$/.test(p.tagName);
+  const s=document.createElement('span');s.className='ic '+(head?'ic-chip':'ic-in');s.innerHTML=IC[k];if(TONE[k])s.style.setProperty('--ic',TONE[k]);
+  n.nodeValue=n.nodeValue.slice(m[0].length);p.insertBefore(s,n);if(head)p.classList.add('has-ic')})}
+function modals(){
+ const reg={};
+ document.querySelectorAll('section.mb-12').forEach(sec=>{const b=sec.querySelector('button[onclick*="toggleCountrySection"]');if(!b)return;
+  const k=(b.getAttribute('onclick').match(/'([\w-]+)'/)||[])[1],c=RC[k];if(!c)return;sec.style.setProperty('--rc',c);sec.dataset.rc=k;
+  sec.querySelectorAll('.country-card').forEach(x=>{const m=(x.getAttribute('onclick')||'').match(/openModal\('(\w+)'\)/);if(m)reg[m[1]]=c})});
+ document.querySelectorAll('.modal[id^="modal-"]').forEach(md=>{const id=md.id.slice(6),c=md.querySelector('.modal-content');if(!c)return;
+  c.style.setProperty('--rc',reg[id]||'#1f5560');
+  const sp=md.querySelector('.modal-header .text-6xl');
+  if(sp&&ST.has(id)&&!sp.querySelector('img')){const fl=sp.textContent.trim();sp.innerHTML=`<span class="mh-wrap"><img class="mh-st" src="${B}stickers/${id}.webp" alt="" decoding="async"><span class="mh-flag">${fl}</span></span>`}
+  icons(c)})}
+function stubs(){
+ document.querySelectorAll('.country-card.pc').forEach(c=>{const m=(c.getAttribute('onclick')||'').match(/openModal\('(\w+)'\)/);if(!m||document.getElementById('modal-'+m[1]))return;
+  const id=m[1],nm=c.querySelector('.pc-name').textContent,fl=(c.querySelector('.pc-flag')||{}).textContent||'';
+  const d=document.createElement('div');d.id='modal-'+id;d.className='modal';
+  d.innerHTML=`<div class="modal-content"><div class="modal-header"><button class="close-modal" onclick="closeModal('${id}')">×</button><div class="flex items-center gap-4"><span class="text-6xl">${fl}</span><div><h2 class="text-3xl font-bold">Visa ${nm}</h2><p class="mt-2">Hồ sơ chi tiết đang được cập nhật</p></div></div></div><div class="modal-body"><section class="card"><h3 class="section-title">✨ Sắp ra mắt</h3><p class="text-gray-700">Cẩm nang hồ sơ, lệ phí và thời gian xét duyệt visa ${nm} đang được biên soạn. Bạn có thể hỏi trợ lý AI ở góc màn hình hoặc liên hệ tư vấn để được hỗ trợ ngay.</p><div class="info-box mt-4"><p><strong>⏱️ Gợi ý:</strong> Chuẩn bị sẵn hộ chiếu còn hạn trên 6 tháng, ảnh thẻ nền trắng và giấy tờ cư trú.</p></div></section></div></div>`;
+  d.addEventListener('click',e=>{if(e.target===d)closeModal(id)});document.body.appendChild(d)})}
+stubs();
+modals();
+
+})();
+
+</script>
 </body>
 </html>
