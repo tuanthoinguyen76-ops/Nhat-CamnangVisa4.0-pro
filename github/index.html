@@ -1821,6 +1821,16 @@ section.mb-12.sec-open{grid-column:1/-1}
                 <p>Tầng 8, Tòa nhà Pacific Place<br>
                 83B Đường Lý Thường Kiệt, P.Trần Hưng Đạo, Quận Hoàn Kiếm, Hà Nội</p>
               </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/schengen.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/schengen.docx', '📄Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
             </div>
             
             <div>
@@ -1864,9 +1874,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="france-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="france-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -1963,9 +1974,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="france-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="france-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Đang đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -2036,9 +2048,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="france-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
           <select id="france-employment-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="nhan-vien">Nhân viên</option>
             <option value="chu-dn">Chủ doanh nghiệp</option>
             <option value="can-bo">Cán bộ</option>
@@ -2107,9 +2120,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="france-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
           <select id="france-travel-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="dulich">Du lịch</option>
             <option value="congtac">Công tác</option>
             <option value="incentive">Incentive trip</option>
@@ -2184,9 +2198,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="france-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
           <select id="france-special-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="missing-docs">Thiếu giấy tờ</option>
             <option value="visa-refused">Bị từ chối visa</option>
             <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -2422,6 +2437,16 @@ section.mb-12.sec-open{grid-column:1/-1}
               Quận Đống Đa, Hà Nội</p>
             </div>
           </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/schengen.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/schengen.docx', '📄Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
                       <!-- Phân quyền khu vực -->
               <div class="mt-6">
                 <h4 class="font-bold text-lg mb-3">🗺️ Phân quyền khu vực xét duyệt</h4>
@@ -2500,9 +2525,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="italy-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
           <select id="italy-personal-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="doc-than">Độc thân</option>
             <option value="ket-hon">Kết hôn</option>
             <option value="ly-hon">Ly hôn</option>
@@ -2599,9 +2625,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="italy-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="italy-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Đang đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -2672,9 +2699,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="italy-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
           <select id="italy-employment-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="nhan-vien">Nhân viên</option>
             <option value="chu-dn">Chủ doanh nghiệp</option>
             <option value="can-bo">Cán bộ</option>
@@ -2744,9 +2772,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="italy-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
           <select id="italy-travel-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="dulich">Du lịch</option>
             <option value="congtac">Công tác</option>
             <option value="incentive">Incentive trip</option>
@@ -2821,9 +2850,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="italy-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
           <select id="italy-special-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="missing-docs">Thiếu giấy tờ</option>
             <option value="visa-refused">Bị từ chối visa</option>
             <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -3284,6 +3314,16 @@ section.mb-12.sec-open{grid-column:1/-1}
               1 Đào Duy Anh, phường Kim Liên, Hà Nội </p>
             </div>
           </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/schengen.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/schengen.docx', '📄Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
         </div>
         
         <div>
@@ -3327,9 +3367,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="germany-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="germany-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -3426,9 +3467,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="germany-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="germany-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Đang đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -3499,9 +3541,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="germany-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
           <select id="germany-employment-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="nhan-vien">Nhân viên</option>
             <option value="chu-dn">Chủ doanh nghiệp</option>
             <option value="can-bo">Cán bộ</option>
@@ -3570,9 +3613,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="germany-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
           <select id="germany-travel-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="dulich">Du lịch</option>
             <option value="congtac">Công tác</option>
             <option value="incentive">Incentive trip</option>
@@ -3647,9 +3691,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="germany-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
           <select id="germany-special-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="missing-docs">Thiếu giấy tờ</option>
             <option value="visa-refused">Bị từ chối visa</option>
             <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -3878,6 +3923,16 @@ section.mb-12.sec-open{grid-column:1/-1}
                   106 Hoàng Quốc Việt, Cầu Giấy, Hà Nội</p>
                 </div>
               </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/schengen.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/schengen.docx', '📄Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
             </div>
             
             <div>
@@ -3924,9 +3979,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="spain-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="spain-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -4027,9 +4083,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="spain-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="spain-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Đang đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -4103,9 +4160,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="spain-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="spain-employment-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="nhan-vien">Nhân viên</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="can-bo">Cán bộ</option>
@@ -4175,9 +4233,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="spain-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
               <select id="spain-travel-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dulich">Du lịch</option>
                 <option value="congtac">Công tác</option>
                 <option value="incentive">Incentive trip</option>
@@ -4252,9 +4311,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="spain-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
               <select id="spain-special-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="missing-docs">Thiếu giấy tờ</option>
                 <option value="visa-refused">Bị từ chối visa</option>
                 <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -4610,6 +4670,16 @@ section.mb-12.sec-open{grid-column:1/-1}
               Quận Đống Đa, Hà Nội</p>
             </div>
           </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/schengen.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/schengen.docx', '📄Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
         </div>
             
             <div>
@@ -4656,9 +4726,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="norway-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="norway-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -4759,9 +4830,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="norway-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="norway-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Đang đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -4835,9 +4907,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="norway-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="norway-employment-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="nhan-vien">Nhân viên</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="can-bo">Cán bộ</option>
@@ -4907,9 +4980,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="norway-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
               <select id="norway-travel-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dulich">Du lịch</option>
                 <option value="congtac">Công tác</option>
                 <option value="incentive">Incentive trip</option>
@@ -4972,9 +5046,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="norway-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
               <select id="norway-special-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="missing-docs">Thiếu giấy tờ</option>
                 <option value="visa-refused">Bị từ chối visa</option>
                 <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -5324,6 +5399,16 @@ section.mb-12.sec-open{grid-column:1/-1}
               1 Đào Duy Anh, phường Kim Liên, Hà Nội </p>
               </div>
             </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/schengen.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/schengen.docx', '📄Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
           </div>
           
           <div>
@@ -5366,9 +5451,10 @@ section.mb-12.sec-open{grid-column:1/-1}
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
           <div class="flex gap-2 items-center flex-wrap">
-            <input id="austria-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+            <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
             <select id="austria-personal-filter" class="border rounded p-2 text-sm">
-              <option value="all">— Tất cả —</option>
+              <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
               <option value="doc-than">Độc thân</option>
               <option value="ket-hon">Kết hôn</option>
               <option value="ly-hon">Ly hôn</option>
@@ -5465,9 +5551,10 @@ section.mb-12.sec-open{grid-column:1/-1}
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
           <div class="flex gap-2 items-center flex-wrap">
-            <input id="austria-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+            <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
             <select id="austria-financial-filter" class="border rounded p-2 text-sm">
-              <option value="all">— Tất cả —</option>
+              <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
               <option value="dang-lam">Đang đi làm</option>
               <option value="chu-dn">Chủ doanh nghiệp</option>
               <option value="freelancer">Freelancer</option>
@@ -5539,9 +5626,10 @@ section.mb-12.sec-open{grid-column:1/-1}
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
           <div class="flex gap-2 items-center flex-wrap">
-            <input id="austria-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+            <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
             <select id="austria-employment-filter" class="border rounded p-2 text-sm">
-              <option value="all">— Tất cả —</option>
+              <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
               <option value="nhan-vien">Nhân viên</option>
               <option value="chu-dn">Chủ doanh nghiệp</option>
               <option value="can-bo">Cán bộ</option>
@@ -5610,9 +5698,10 @@ section.mb-12.sec-open{grid-column:1/-1}
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
           <div class="flex gap-2 items-center flex-wrap">
-            <input id="austria-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+            <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
             <select id="austria-travel-filter" class="border rounded p-2 text-sm">
-              <option value="all">— Tất cả —</option>
+              <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
               <option value="dulich">Du lịch</option>
               <option value="congtac">Công tác</option>
               <option value="incentive">Incentive trip</option>
@@ -5675,9 +5764,10 @@ section.mb-12.sec-open{grid-column:1/-1}
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
           <div class="flex gap-2 items-center flex-wrap">
-            <input id="austria-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+            <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
             <select id="austria-special-filter" class="border rounded p-2 text-sm">
-              <option value="all">— Tất cả —</option>
+              <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
               <option value="missing-docs">Thiếu giấy tờ</option>
               <option value="visa-refused">Bị từ chối visa</option>
               <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -5915,6 +6005,16 @@ section.mb-12.sec-open{grid-column:1/-1}
               Quận Đống Đa, Hà Nội</p>
             </div>
           </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/schengen.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/schengen.docx', '📄Form thông tin cá nhân – Schengen (dùng chung khối châu Âu)')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
         </div>
             
           
@@ -5959,9 +6059,10 @@ section.mb-12.sec-open{grid-column:1/-1}
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
           <div class="flex gap-2 items-center flex-wrap">
-            <input id="switzerland-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+            <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
             <select id="switzerland-personal-filter" class="border rounded p-2 text-sm">
-              <option value="all">— Tất cả —</option>
+              <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
               <option value="doc-than">Độc thân</option>
               <option value="ket-hon">Kết hôn</option>
               <option value="ly-hon">Ly hôn</option>
@@ -6058,9 +6159,10 @@ section.mb-12.sec-open{grid-column:1/-1}
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
           <div class="flex gap-2 items-center flex-wrap">
-            <input id="switzerland-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+            <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
             <select id="switzerland-financial-filter" class="border rounded p-2 text-sm">
-              <option value="all">— Tất cả —</option>
+              <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
               <option value="dang-lam">Đang đi làm</option>
               <option value="chu-dn">Chủ doanh nghiệp</option>
               <option value="freelancer">Freelancer</option>
@@ -6133,9 +6235,10 @@ section.mb-12.sec-open{grid-column:1/-1}
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
           <div class="flex gap-2 items-center flex-wrap">
-            <input id="switzerland-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+            <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
             <select id="switzerland-employment-filter" class="border rounded p-2 text-sm">
-              <option value="all">— Tất cả —</option>
+              <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
               <option value="nhan-vien">Nhân viên</option>
               <option value="chu-dn">Chủ doanh nghiệp</option>
               <option value="can-bo">Cán bộ</option>
@@ -6204,9 +6307,10 @@ section.mb-12.sec-open{grid-column:1/-1}
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
           <div class="flex gap-2 items-center flex-wrap">
-            <input id="switzerland-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+            <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
             <select id="switzerland-travel-filter" class="border rounded p-2 text-sm">
-              <option value="all">— Tất cả —</option>
+              <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
               <option value="dulich">Du lịch</option>
               <option value="congtac">Công tác</option>
               <option value="incentive">Incentive trip</option>
@@ -6270,9 +6374,10 @@ section.mb-12.sec-open{grid-column:1/-1}
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
           <div class="flex gap-2 items-center flex-wrap">
-            <input id="switzerland-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+            <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
             <select id="switzerland-special-filter" class="border rounded p-2 text-sm">
-              <option value="all">— Tất cả —</option>
+              <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
               <option value="missing-docs">Thiếu giấy tờ</option>
               <option value="visa-refused">Bị từ chối visa</option>
               <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -6505,6 +6610,16 @@ section.mb-12.sec-open{grid-column:1/-1}
                   218 đường Bạch Đằng, phường Phước Ninh, Quận Hải Châu, Đà Nẵng</p>
                 </div>
               </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/australia.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Úc</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/australia.docx', '📄Form thông tin cá nhân – Úc')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
             </div>
             
             <div>
@@ -6543,9 +6658,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="australia-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="australia-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -6639,9 +6755,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="australia-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="australia-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Người đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -6714,9 +6831,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="australia-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="australia-employment-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="nhan-vien">Nhân viên</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="can-bo">Cán bộ</option>
@@ -6786,9 +6904,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="australia-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
               <select id="australia-travel-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dulich">Du lịch</option>
                 <option value="congtac">Công tác</option>
                 <option value="incentive">Incentive trip</option>
@@ -6848,9 +6967,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="australia-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
               <select id="australia-special-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="missing-docs">Thiếu giấy tờ</option>
                 <option value="visa-refused">Bị từ chối visa</option>
                 <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -7114,9 +7234,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="newzealand-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="newzealand-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -7218,9 +7339,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="newzealand-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="newzealand-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Người đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -7293,9 +7415,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="newzealand-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="newzealand-employment-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="nhan-vien">Nhân viên</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="can-bo">Cán bộ</option>
@@ -7365,9 +7488,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="newzealand-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
               <select id="newzealand-travel-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dulich">Du lịch</option>
                 <option value="congtac">Công tác</option>
                 <option value="incentive">Incentive trip</option>
@@ -7427,9 +7551,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="newzealand-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
               <select id="newzealand-special-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="missing-docs">Thiếu giấy tờ</option>
                 <option value="visa-refused">Bị từ chối visa</option>
                 <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -7656,6 +7781,16 @@ section.mb-12.sec-open{grid-column:1/-1}
                 <p><strong>IOM - TP.Hà Nội</strong></p>
                 <p>Tầng 2, Tòa nhà Hong Kong Tower<br> 185 phố Huỳnh Thúc Kháng, Phường Láng, Hà Nội</p>
               </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/canada.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Canada</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/canada.docx', '📄Form thông tin cá nhân – Canada')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
             </div>
             
             <div>
@@ -7687,9 +7822,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="canada-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="canada-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -7787,9 +7923,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="canada-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="canada-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Người đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -7862,9 +7999,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="canada-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="canada-employment-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="nhan-vien">Nhân viên</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="can-bo">Cán bộ</option>
@@ -7934,9 +8072,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="canada-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
               <select id="canada-travel-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dulich">Du lịch</option>
                 <option value="congtac">Công tác</option>
                 <option value="incentive">Incentive trip</option>
@@ -7996,9 +8135,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="canada-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
               <select id="canada-special-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="missing-docs">Thiếu giấy tờ</option>
                 <option value="visa-refused">Bị từ chối visa</option>
                 <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -8226,6 +8366,16 @@ section.mb-12.sec-open{grid-column:1/-1}
                 <p class="mt-4"><strong>Đại sứ quán Hoa Kỳ tại Hà Nội</strong></p>
                 <p>Số 7 Láng Hạ, Ba Đình, Hà Nội</p>
               </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/usa.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Mỹ</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/usa.docx', '📄Form thông tin cá nhân – Mỹ')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
             </div>
             
             <div>
@@ -8735,6 +8885,16 @@ section.mb-12.sec-open{grid-column:1/-1}
                 <p>Đăng ký qua hệ thống online:<br>
                 </p>
               </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/japan.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Nhật Bản</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/japan.docx', '📄Form thông tin cá nhân – Nhật Bản')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
               <h4 class="font-bold text-lg mb-3">Hồ sơ nộp theo dạng uỷ thác</h4>
               <div class="space-y-2 text-gray-700">
                 <p><strong>Xem thông tin chi tiết hướng dẫn checklist ở link bên dưới.</strong></p>
@@ -8810,9 +8970,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân từng đối tượng</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="japan-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="japan-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -8876,9 +9037,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="japan-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="japan-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Đang đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -8952,9 +9114,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="japan-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="japan-employment-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="nhan-vien">Nhân viên</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="sinh-vien">Sinh viên</option>
@@ -9471,6 +9634,16 @@ section.mb-12.sec-open{grid-column:1/-1}
                 <p><strong>Nộp hồ sơ xin e-visa qua cổng chính thức Ấn Độ</strong></p>
                 <p class="text-sm text-gray-600">Nộp hồ sơ online, không cần đến Lãnh Sự Quán</p>
               </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/india.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Ấn Độ</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/india.docx', '📄Form thông tin cá nhân – Ấn Độ')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
             </div>
             
             <div>
@@ -9690,6 +9863,16 @@ section.mb-12.sec-open{grid-column:1/-1}
                 <p><strong>Thông qua đối tác</strong></p>
                 <p class="text-sm text-gray-600 mt-2">Hồ sơ được nộp online qua hệ thống</p>
               </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/hongkong.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Hong Kong</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/hongkong.docx', '📄Form thông tin cá nhân – Hong Kong')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
             </div>
             
             <div>
@@ -9727,9 +9910,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="hongkong-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="hongkong-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -9821,9 +10005,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ công việc / tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="hongkong-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="hongkong-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Đang đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -9898,9 +10083,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="hongkong-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="hongkong-employment-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="nhan-vien">Nhân viên</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="sinh-vien">Sinh viên</option>
@@ -9951,9 +10137,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="hongkong-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
               <select id="hongkong-travel-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dulich">Du lịch</option>
                 <option value="congtac">Công tác</option>
                 <option value="incentive">Incentive trip</option>
@@ -10008,9 +10195,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="hongkong-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
               <select id="hongkong-special-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="missing-docs">Thiếu giấy tờ</option>
                 <option value="visa-refused">Bị từ chối visa</option>
                 <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -10737,6 +10925,16 @@ section.mb-12.sec-open{grid-column:1/-1}
                   <p>Tầng 6, toà nhà ACB, 218 Bạch Đằng, Phường Phước Ninh, Quận Hải Châu, Đà Nẵng</p>
                 </div>
               </div>
+          <div class="mt-4 form-link-box">
+            <h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4>
+            <div class="flex flex-wrap gap-2">
+            <a href="./forms/uk.docx" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm">
+              <span>📄</span><span>Form thông tin cá nhân – Anh (UK)</span><span class="text-xs font-normal text-gray-500">(file Word)</span>
+            </a>
+            <button type="button" onclick="openFormPreview('./forms/uk.docx', '📄Form thông tin cá nhân – Anh (UK)')" class="inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>
+          </div>
+            <p class="text-xs text-gray-500 mt-2">Bấm "Xem trước" để xem nội dung form ngay trong app, hoặc tải file Word về điền rồi gửi lại cho tư vấn viên.</p>
+          </div>
             </div>
             
             <div>
@@ -10779,9 +10977,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="uk-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="uk-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -10860,14 +11059,16 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="uk-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="uk-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Đang đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
                 <option value="noi-tro">Nội trợ</option>
-              </select>
+                <option value="bao-lanh">Người được bảo lãnh</option>
+          </select>
               <button onclick="showAllItems('uk', 'financial')" class="px-3 py-2 bg-indigo-600 text-white rounded text-sm hover:bg-indigo-700 transition-colors">Hiện tất cả</button>
               <button onclick="resetFilter('uk', 'financial')" class="px-3 py-2 bg-gray-500 text-white rounded text-sm hover:bg-gray-600 transition-colors">Đặt lại</button>
             </div>
@@ -10938,9 +11139,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="uk-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="uk-employment-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="nhan-vien">Nhân viên</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="can-bo">Cán bộ</option>
@@ -11011,9 +11213,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="uk-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
               <select id="uk-travel-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dulich">Du lịch</option>
                 <option value="congtac">Công tác</option>
               </select>
@@ -11305,9 +11508,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="brazil-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="brazil-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -11404,9 +11608,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="brazil-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="brazil-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Đang đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -11516,9 +11721,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="brazil-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="brazil-employment-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="nhan-vien">Nhân viên</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="can-bo">Cán bộ</option>
@@ -11586,9 +11792,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="brazil-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
           <select id="brazil-travel-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="dulich">Du lịch</option>
             <option value="congtac">Công tác</option>
             <option value="incentive">Incentive trip</option>
@@ -11644,9 +11851,10 @@ section.mb-12.sec-open{grid-column:1/-1}
       <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
         <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
         <div class="flex gap-2 items-center flex-wrap">
-          <input id="brazil-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+          <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
           <select id="brazil-special-filter" class="border rounded p-2 text-sm">
-            <option value="all">— Tất cả —</option>
+            <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
             <option value="missing-docs">Thiếu giấy tờ</option>
             <option value="visa-refused">Bị từ chối visa</option>
             <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -11923,9 +12131,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">👤 1. Hồ sơ cá nhân</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="argentina-personal-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="argentina-personal-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="doc-than">Độc thân</option>
                 <option value="ket-hon">Kết hôn</option>
                 <option value="ly-hon">Ly hôn</option>
@@ -12032,9 +12241,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💰 2. Hồ sơ tài chính</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="argentina-financial-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="argentina-financial-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dang-lam">Đang đi làm</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="freelancer">Freelancer</option>
@@ -12133,9 +12343,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">💼 3. Hồ sơ công việc</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="argentina-employment-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Bạn là:</span>
               <select id="argentina-employment-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="nhan-vien">Nhân viên</option>
                 <option value="chu-dn">Chủ doanh nghiệp</option>
                 <option value="can-bo">Cán bộ</option>
@@ -12204,9 +12415,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">✈️ 4. Hồ sơ chuyến đi</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="argentina-travel-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Mục đích chuyến đi:</span>
               <select id="argentina-travel-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="dulich">Du lịch</option>
                 <option value="congtac">Công tác</option>
                 <option value="incentive">Incentive trip</option>
@@ -12262,9 +12474,10 @@ section.mb-12.sec-open{grid-column:1/-1}
           <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h3 class="section-title">⭐ 5. Hồ sơ đặc biệt</h3>
             <div class="flex gap-2 items-center flex-wrap">
-              <input id="argentina-special-search" class="border rounded p-2 text-sm" placeholder="Tìm kiếm..." style="min-width: 200px;" />
+              <span class="text-sm font-semibold text-gray-700 whitespace-nowrap">Trường hợp của bạn:</span>
               <select id="argentina-special-filter" class="border rounded p-2 text-sm">
-                <option value="all">— Tất cả —</option>
+                <option value="">— Chọn —</option>
+            <option value="all">Tất cả (hiện toàn bộ)</option>
                 <option value="missing-docs">Thiếu giấy tờ</option>
                 <option value="visa-refused">Bị từ chối visa</option>
                 <option value="relative-abroad">Có người thân ở nước ngoài</option>
@@ -12463,6 +12676,24 @@ section.mb-12.sec-open{grid-column:1/-1}
 		
   <!-- Modal Azerbaijan -->
 
+
+  <!-- Xem trước Form thông tin cá nhân (file Word) -->
+  <div id="form-preview-modal" class="hidden" style="position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:12px;" onclick="closeFormPreview(event)">
+    <div style="background:#fff;border-radius:12px;max-width:960px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;" onclick="event.stopPropagation()">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;">
+        <h3 id="form-preview-title" style="font-weight:700;font-size:1.05rem;margin:0;">Xem trước form</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="form-preview-download" href="#" download style="background:#fff;color:#4f46e5;font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:8px;text-decoration:none;">⬇️ Tải về</a>
+          <button type="button" onclick="closeFormPreview()" aria-label="Đóng" style="background:rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:50%;font-size:1.4rem;line-height:1;border:0;cursor:pointer;">×</button>
+        </div>
+      </div>
+      <div id="form-preview-scroll" style="overflow:auto;background:#e5e7eb;flex:1;padding:8px;">
+        <p id="form-preview-status" style="text-align:center;color:#4b5563;padding:32px 8px;">⏳ Đang tải form…</p>
+        <div id="form-preview-body"></div>
+      </div>
+    </div>
+  </div>
+
 </main>
 
 <!-- PHẦN DƯỚI -->
@@ -12475,6 +12706,69 @@ section.mb-12.sec-open{grid-column:1/-1}
 
 <!-- JAVA ADDED -->
   <script>
+    // ===== Xem trước Form thông tin cá nhân (docx-preview, tải thư viện khi cần) =====
+    const _fpLibs = ['./lib/jszip.min.js', './lib/docx-preview.min.js'];
+    let _fpReady = null;
+    function _fpLoadScript(src) {
+      return new Promise((res, rej) => {
+        const t = document.createElement('script');
+        t.src = src; t.onload = res; t.onerror = () => rej(new Error('Không tải được ' + src));
+        document.head.appendChild(t);
+      });
+    }
+    function _fpLoadLibs() {
+      if (window.docx && window.JSZip) return Promise.resolve();
+      if (!_fpReady) _fpReady = _fpLibs.reduce((p, src) => p.then(() => _fpLoadScript(src)), Promise.resolve()).catch(e => { _fpReady = null; throw e; });
+      return _fpReady;
+    }
+    function _fpFit() {
+      const sc = document.getElementById('form-preview-scroll');
+      const wrap = document.querySelector('#form-preview-body .docx-wrapper');
+      if (!sc || !wrap) return;
+      wrap.style.zoom = 1;
+      const page = wrap.querySelector('section.docx');
+      if (!page) return;
+      const avail = sc.clientWidth - 16, need = page.offsetWidth;
+      if (need > avail && need > 0) wrap.style.zoom = (avail / need).toFixed(3);
+    }
+    async function openFormPreview(url, title) {
+      const m = document.getElementById('form-preview-modal');
+      const body = document.getElementById('form-preview-body');
+      const st = document.getElementById('form-preview-status');
+      if (!m) return;
+      document.getElementById('form-preview-title').textContent = title || 'Xem trước form';
+      document.getElementById('form-preview-download').href = url;
+      body.innerHTML = ''; st.style.display = ''; st.innerHTML = '⏳ Đang tải form…';
+      m.classList.remove('hidden'); m.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      try {
+        await _fpLoadLibs();
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const blob = await resp.blob();
+        await window.docx.renderAsync(blob, body, null, { className: 'docx', inWrapper: true, ignoreLastRenderedPageBreak: true, breakPages: true });
+        st.style.display = 'none';
+        _fpFit();
+      } catch (e) {
+        st.innerHTML = '⚠️ Không xem trước được form này (cần mở app qua web/GitHub Pages và có mạng ở lần đầu). Bạn vẫn có thể bấm <b>Tải về</b> ở góc trên để mở bằng Word.';
+        console.error(e);
+      }
+    }
+    function closeFormPreview(event) {
+      const m = document.getElementById('form-preview-modal');
+      if (!m) return;
+      if (!event || event.target.id === 'form-preview-modal') {
+        m.classList.add('hidden'); m.style.display = 'none';
+        document.getElementById('form-preview-body').innerHTML = '';
+        document.body.style.overflow = 'auto';
+      }
+    }
+    window.addEventListener('resize', _fpFit);
+    document.addEventListener('keydown', function (e) {
+      const m = document.getElementById('form-preview-modal');
+      if (e.key === 'Escape' && m && !m.classList.contains('hidden')) closeFormPreview();
+    });
+
     // ===== Bản đồ phân quyền khu vực (LSQ Ý) =====
     let currentZoom = 1;
     function openJurisdictionMap() {
@@ -12573,71 +12867,64 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
-// Filter and Search functions
+// ===== Bộ lọc "Bạn là:" – mặc định ẩn hết, chọn mục để xem =====
 function filterItems(country, group) {
-  const searchInput = document.getElementById(`${country}-${group}-search`);
   const filterSelect = document.getElementById(`${country}-${group}-filter`);
-  
-  if (!searchInput) return;
-  
-  const searchText = searchInput.value.toLowerCase();
-  const filterValue = filterSelect ? filterSelect.value : 'all';
-  
+  const value = filterSelect ? filterSelect.value : '';
   const items = document.querySelectorAll(`[data-country="${country}"][data-group="${group}"]`);
-  
   items.forEach(item => {
-    const text = item.textContent.toLowerCase();
-    const itemValue = item.getAttribute('data-item');
-    
-    const matchesSearch = searchText === '' || text.includes(searchText);
-    const matchesFilter = filterValue === 'all' || itemValue === filterValue;
-    
-    if (matchesSearch && matchesFilter) {
-      item.style.display = '';
-    } else {
-      item.style.display = 'none';
-    }
+    const show = value === 'all' || (value !== '' && item.getAttribute('data-item') === value);
+    item.style.display = show ? '' : 'none';
   });
+  const hint = document.getElementById(`${country}-${group}-hint`);
+  if (hint) hint.style.display = value === '' ? '' : 'none';
 }
 
+// Hiện toàn bộ
 function showAllItems(country, group) {
-  const items = document.querySelectorAll(`[data-country="${country}"][data-group="${group}"]`);
-  items.forEach(item => {
-    item.style.display = '';
-  });
-}
-
-function resetFilter(country, group) {
-  const searchInput = document.getElementById(`${country}-${group}-search`);
   const filterSelect = document.getElementById(`${country}-${group}-filter`);
-  
-  if (searchInput) searchInput.value = '';
   if (filterSelect) filterSelect.value = 'all';
-  
-  showAllItems(country, group);
+  filterItems(country, group);
 }
 
-// Attach event listeners for all search and filter inputs
-document.addEventListener('DOMContentLoaded', function() {
-  // 
-  const groups = ['personal', 'financial', 'employment', 'travel', 'special', 'cases'];
-  const countries = ['france', 'italy', 'germany', 'spain','netherlands','norway','sweden','denmark','switzerland','uk','australia','newzealand','usa','canada','austria'];
-  
-  countries.forEach(country => {
-    groups.forEach(group => {
-      const searchInput = document.getElementById(`${country}-${group}-search`);
-      const filterSelect = document.getElementById(`${country}-${group}-filter`);
-      
-      if (searchInput) {
-        searchInput.addEventListener('input', () => filterItems(country, group));
-      }
-      
-      if (filterSelect) {
-        filterSelect.addEventListener('change', () => filterItems(country, group));
-      }
+// Đặt lại: quay về trạng thái ẩn, chờ chọn
+function resetFilter(country, group) {
+  const filterSelect = document.getElementById(`${country}-${group}-filter`);
+  if (filterSelect) filterSelect.value = '';
+  filterItems(country, group);
+}
+
+// Mục "Trường hợp thực tế bổ sung": giữ ô tìm kiếm theo từ khóa
+document.querySelectorAll('input[id$="-search"]').forEach(inp => {
+  const m = inp.id.match(/^([a-z0-9]+)-([a-z]+)-search$/);
+  if (!m) return;
+  inp.addEventListener('input', () => {
+    const kw = inp.value.toLowerCase();
+    document.querySelectorAll(`[data-country="${m[1]}"][data-group="${m[2]}"]`).forEach(it => {
+      it.style.display = (kw === '' || it.textContent.toLowerCase().includes(kw)) ? '' : 'none';
     });
   });
 });
+
+// Gắn sự kiện cho mọi bộ lọc + ẩn nội dung ban đầu + thêm gợi ý
+(function initWhoAreYouFilters() {
+  document.querySelectorAll('select[id$="-filter"]').forEach(sel => {
+    const m = sel.id.match(/^([a-z0-9]+)-([a-z]+)-filter$/);
+    if (!m) return;
+    const country = m[1], group = m[2];
+    sel.addEventListener('change', () => filterItems(country, group));
+    const first = document.querySelector(`[data-country="${country}"][data-group="${group}"]`);
+    if (first && !document.getElementById(`${country}-${group}-hint`)) {
+      const grid = first.parentElement;
+      const hint = document.createElement('p');
+      hint.id = `${country}-${group}-hint`;
+      hint.className = 'text-sm text-gray-500 italic bg-gray-50 border border-dashed border-gray-300 rounded-lg p-4 text-center';
+      hint.textContent = 'Hãy chọn trường hợp của bạn ở trên để xem hồ sơ cần chuẩn bị, hoặc bấm "Hiện tất cả".';
+      grid.parentElement.insertBefore(hint, grid);
+    }
+    filterItems(country, group);
+  });
+})();
 
 // Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -13506,8 +13793,8 @@ function modals(){
 function stubs(){
  document.querySelectorAll('.country-card.pc').forEach(c=>{const m=(c.getAttribute('onclick')||'').match(/openModal\('(\w+)'\)/);if(!m||document.getElementById('modal-'+m[1]))return;
   const id=m[1],nm=c.querySelector('.pc-name').textContent,fl=(c.querySelector('.pc-flag')||{}).textContent||'';
-  const d=document.createElement('div');d.id='modal-'+id;d.className='modal';
-  d.innerHTML=`<div class="modal-content"><div class="modal-header"><button class="close-modal" onclick="closeModal('${id}')">×</button><div class="flex items-center gap-4"><span class="text-6xl">${fl}</span><div><h2 class="text-3xl font-bold">Visa ${nm}</h2><p class="mt-2">Hồ sơ chi tiết đang được cập nhật</p></div></div></div><div class="modal-body"><section class="card"><h3 class="section-title">✨ Sắp ra mắt</h3><p class="text-gray-700">Cẩm nang hồ sơ, lệ phí và thời gian xét duyệt visa ${nm} đang được biên soạn. Bạn có thể hỏi trợ lý AI ở góc màn hình hoặc liên hệ tư vấn để được hỗ trợ ngay.</p><div class="info-box mt-4"><p><strong>⏱️ Gợi ý:</strong> Chuẩn bị sẵn hộ chiếu còn hạn trên 6 tháng, ảnh thẻ nền trắng và giấy tờ cư trú.</p></div></section></div></div>`;
+  const SF={southkorea:['southkorea.docx','Hàn Quốc'],taiwan:['taiwan.doc','Đài Loan'],egypt:['egypt.docx','Ai Cập'],southafrica:['southafrica.doc','Nam Phi']};const sf=SF[id],fb=sf?`<div class="mt-4 form-link-box"><h4 class="font-bold text-lg mb-3">📝 Form thông tin cá nhân</h4><a href="./forms/${sf[0]}" download class="inline-flex items-center gap-2 bg-indigo-50 border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-100 transition-colors text-sm"><span>📄</span><span>Form thông tin cá nhân – ${sf[1]}</span><span class="text-xs font-normal text-gray-500">(file Word)</span></a>${sf[0].endsWith('.docx')?`<button type="button" onclick="openFormPreview(\'./forms/${sf[0]}\', \'Form thông tin cá nhân – ${sf[1]}\')" class="ml-2 inline-flex items-center gap-2 bg-white border-2 border-indigo-200 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-50 transition-colors text-sm"><span>👁️</span><span>Xem trước</span></button>`:''}</div>`:'';const d=document.createElement('div');d.id='modal-'+id;d.className='modal';
+  d.innerHTML=`<div class="modal-content"><div class="modal-header"><button class="close-modal" onclick="closeModal('${id}')">×</button><div class="flex items-center gap-4"><span class="text-6xl">${fl}</span><div><h2 class="text-3xl font-bold">Visa ${nm}</h2><p class="mt-2">Hồ sơ chi tiết đang được cập nhật</p></div></div></div><div class="modal-body"><section class="card"><h3 class="section-title">✨ Sắp ra mắt</h3><p class="text-gray-700">Cẩm nang hồ sơ, lệ phí và thời gian xét duyệt visa ${nm} đang được biên soạn. Bạn có thể hỏi trợ lý AI ở góc màn hình hoặc liên hệ tư vấn để được hỗ trợ ngay.</p><div class="info-box mt-4"><p><strong>⏱️ Gợi ý:</strong> Chuẩn bị sẵn hộ chiếu còn hạn trên 6 tháng, ảnh thẻ nền trắng và giấy tờ cư trú.</p></div>${fb}</section></div></div>`;
   d.addEventListener('click',e=>{if(e.target===d)closeModal(id)});document.body.appendChild(d)})}
 stubs();
 modals();
